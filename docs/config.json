@@ -1,0 +1,15 @@
+{
+  "network": "Pharos Atlantic testnet",
+  "rpc": "https://atlantic.dplabs-internal.com",
+  "chainId": 688689,
+  "leash": "",
+  "treasuryOps": "",
+  "registry": "0x6971878d08a820dcd2ac83a879752788ade4f6c5",
+  "explorer": "https://atlantic.pharosscan.xyz",
+  "knownAgents": [
+    { "label": "A", "name": "active mandate, rebalance only", "address": "" },
+    { "label": "B", "name": "vetoed by its guardian", "address": "" },
+    { "label": "C", "name": "no mandate installed", "address": "" }
+  ],
+  "samplePayerData": ""
+}

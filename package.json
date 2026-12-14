@@ -12,7 +12,8 @@
     "boundaries": "node js/cli.mjs boundaries",
     "verify": "node js/cli.mjs verify",
     "test:contracts": "forge test",
-    "test:js": "node js/selftest.mjs"
+    "test:js": "node js/selftest.mjs",
+    "bench": "node js/bench.mjs"
   },
   "dependencies": { "ethers": "6.17.0" }
 }

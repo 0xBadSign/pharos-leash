@@ -5,3 +5,4 @@ broadcast/
 .env
 .private/
 *.key
+docs/config.local.json

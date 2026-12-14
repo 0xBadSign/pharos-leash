@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src *; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Leash: judge page</title>
+<style>
+  :root {
+    --bg: #fbfbfa; --fg: #1c1d1f; --muted: #5d6168; --card: #ffffff; --line: #d9dbdf; --accent: #1f5fbf;
+    --allow-bg: #e6f4ea; --allow-fg: #135c2a; --decline-bg: #fdeceb; --decline-fg: #9b1c14; --warn-bg: #fff6dc; --warn-fg: #6b4c00;
+    --code-bg: #f1f2f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141518; --fg: #e8e9eb; --muted: #a3a8b1; --card: #1d1f23; --line: #33363c; --accent: #7fb0ff;
+      --allow-bg: #15301f; --allow-fg: #8fe0a8; --decline-bg: #3a1a18; --decline-fg: #ffaaa3; --warn-bg: #352b10; --warn-fg: #f1d27a;
+      --code-bg: #262930;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main, header, footer { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 28px; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 0 0 10px; }
+  a { color: var(--accent); }
+  code, pre, textarea, input[type=text] { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; }
+  code { overflow-wrap: anywhere; }
+  .tagline { color: var(--muted); margin: 0 0 12px; }
+  .badge { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 0.85rem; color: var(--muted); background: var(--card); }
+  section, details.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+  details.card > summary { cursor: pointer; font-weight: 600; }
+  .start ol { margin: 6px 0 0; padding-left: 1.3em; }
+  .start li { margin: 4px 0; }
+  .kv { display: grid; grid-template-columns: minmax(170px, 240px) 1fr; gap: 6px 16px; margin: 0; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .note, .muted { color: var(--muted); }
+  .note { font-size: 0.9rem; }
+  .error { color: var(--decline-fg); background: var(--decline-bg); padding: 8px 12px; border-radius: 6px; }
+  .warn { color: var(--warn-fg); background: var(--warn-bg); padding: 8px 12px; border-radius: 6px; }
+  form .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 8px 0; }
+  form .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; }
+  label { font-size: 0.92rem; font-weight: 600; }
+  input[type=text], select, textarea { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+  textarea { resize: vertical; }
+  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; font-weight: 600; }
+  button.secondary, .chip { background: transparent; color: var(--accent); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .chip { padding: 3px 12px; border-radius: 999px; font-size: 0.9rem; margin-right: 6px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .verdict { display: flex; align-items: baseline; gap: 14px; padding: 12px 16px; border-radius: 8px; margin: 12px 0 6px; }
+  .verdict.allow { background: var(--allow-bg); color: var(--allow-fg); }
+  .verdict.decline { background: var(--decline-bg); color: var(--decline-fg); }
+  .verdict-word { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.02em; }
+  .verdict-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; }
+  .verdict-text { font-size: 1.05rem; margin: 6px 0 12px; }
+  pre.code { background: var(--code-bg); padding: 10px 12px; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.93rem; }
+  caption { text-align: left; color: var(--muted); padding-bottom: 6px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody th { font-weight: 500; }
+  .cell-allow { color: var(--allow-fg); font-weight: 600; }
+  .cell-decline { color: var(--decline-fg); font-weight: 600; }
+  .summary { font-size: 1.1rem; font-weight: 700; }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  #reason-list { columns: 1; padding-left: 0; list-style: none; }
+  #reason-list li { margin: 4px 0; }
+  footer { color: var(--muted); font-size: 0.88rem; padding-bottom: 40px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { .kv { grid-template-columns: 1fr; } .kv dd { margin-bottom: 6px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Leash: judge page</h1>
+  <p class="tagline">A Pharos 0x53 gas sponsor that only pays for an AI agent's calls inside a mandate its human principal signed.
+    Network: <strong id="network-name">loading</strong>.</p>
+  <p><span class="badge">Read-only: no wallet, nothing is signed or sent. Every answer below comes from <code>eth_call</code> on the live contract.</span></p>
+</header>
+
+<main>
+  <section class="start" aria-labelledby="start-h">
+    <h2 id="start-h">Judges start here</h2>
+    <ol>
+      <li><strong>Live status</strong> shows the deployed Leash contract and its gas vault, read straight from the chain.</li>
+      <li><strong>Agent inspector</strong> shows the leash a principal put on an agent key: target, functions, argument bound, gas cap, budget and nonce window.</li>
+      <li><strong>Try to fool the agent</strong> lets you build any payment context an attacker might send and asks the contract's read-only
+        <code>explain(ctx, caller)</code> whether it would pay. You get ALLOW or DECLINE and the reason in plain English.</li>
+      <li><strong>Attack benchmark</strong> runs every labelled attack at once and prints how many checks match the chain. A separate JavaScript
+        model of the policy predicts each answer first, so a mismatch would expose either the model or the contract.</li>
+    </ol>
+    <p class="note">The same checks run from a terminal without keys: <code>node js/judge-check.mjs</code>.</p>
+  </section>
+
+  <details class="card" id="connection">
+    <summary>Connection</summary>
+    <p class="note" id="conn-source"></p>
+    <form id="conn-form" autocomplete="off">
+      <div class="row">
+        <div class="field"><label for="conn-rpc">RPC URL</label><input id="conn-rpc" type="text" spellcheck="false"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="conn-leash">Leash address</label><input id="conn-leash" type="text" spellcheck="false"></div>
+        <div class="field"><label for="conn-ops">TreasuryOps (demo target) address</label><input id="conn-ops" type="text" spellcheck="false"></div>
+      </div>
+      <div class="row">
+        <button type="submit">Apply</button>
+        <button type="button" class="secondary" id="conn-reset">Reset to config.json</button>
+        <span id="conn-msg" role="status" class="note"></span>
+      </div>
+    </form>
+    <p class="note">The public Atlantic RPC answers browser requests from any origin (CORS checked; it echoes the page origin, including
+      <code>null</code> for pages opened from disk). It allows about 500 requests per 5 minutes; this page uses roughly 10 to load and 25 per benchmark.
+      If your network blocks it, paste another Atlantic RPC URL above. URL parameters <code>?rpc=</code>, <code>?leash=</code>,
+      <code>?ops=</code> and <code>?config=</code> work too.</p>
+  </details>
+
+  <section id="status" aria-labelledby="status-h">
+    <h2 id="status-h">1. Live status</h2>
+    <div id="status-body" aria-live="polite"><p class="muted">Loading…</p></div>
+  </section>
+
+  <section id="inspect" aria-labelledby="inspect-h" hidden>
+    <h2 id="inspect-h">2. Agent inspector</h2>
+    <form id="inspect-form">
+      <div class="row">
+        <div class="field"><label for="inspect-addr">Agent address</label><input id="inspect-addr" type="text" spellcheck="false" placeholder="0x…"></div>
+        <button type="submit">Inspect</button>
+      </div>
+      <div id="inspect-quick" aria-label="Known agents"></div>
+    </form>
+    <div id="inspect-body" aria-live="polite"></div>
+  </section>
+
+  <section id="fool" aria-labelledby="fool-h" hidden>
+    <h2 id="fool-h">3. Try to fool the agent</h2>
+    <p class="note">Pretend to be an agent (or an attacker holding its key) and describe the transaction you would send. The page asks the
+      live contract, via <code>eth_call</code>, whether it would pay for it.</p>
+    <form id="fool-form">
+      <div class="row">
+        <div class="field"><label for="fool-caller">Caller (the 0x53 sender)</label><select id="fool-caller"></select></div>
+        <div class="field" id="fool-custom-wrap" hidden><label for="fool-custom">Caller address</label><input id="fool-custom" type="text" spellcheck="false" placeholder="0x…"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="fool-preset">Scenario</label><select id="fool-preset"></select></div>
+      </div>
+      <p class="note" id="fool-help"></p>
+      <div class="row" id="fool-param-wrap" hidden>
+        <div class="field"><label for="fool-param" id="fool-param-label">Parameter</label><input id="fool-param" type="text" spellcheck="false"></div>
+      </div>
+      <details>
+        <summary>Advanced: override context fields (leave empty for the scenario's values)</summary>
+        <div class="row">
+          <div class="field"><label for="adv-nonce">nonce</label><input id="adv-nonce" type="text" inputmode="numeric" placeholder="agent's current nonce"></div>
+          <div class="field"><label for="adv-gas">gasLimit</label><input id="adv-gas" type="text" inputmode="numeric" placeholder="min(150000, gas cap)"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="adv-fee">maxFeePerGas (wei)</label><input id="adv-fee" type="text" inputmode="numeric" placeholder="base fee, at most the fee ceiling"></div>
+          <div class="field"><label for="adv-sender">ctx.sender</label><input id="adv-sender" type="text" spellcheck="false" placeholder="the caller"></div>
+        </div>
+      </details>
+      <div class="row"><button type="submit">Ask the contract</button></div>
+    </form>
+    <div id="fool-result" aria-live="polite"></div>
+  </section>
+
+  <section id="bench" aria-labelledby="bench-h" hidden>
+    <h2 id="bench-h">4. Attack benchmark</h2>
+    <form id="bench-form">
+      <div class="row">
+        <div class="field"><label for="bench-caller">Agent</label><select id="bench-caller"></select></div>
+        <button type="submit" id="bench-run">Run all attacks</button>
+      </div>
+    </form>
+    <div id="bench-body" aria-live="polite"></div>
+  </section>
+
+  <details class="card">
+    <summary>Every decline reason, in plain English</summary>
+    <ol id="reason-list"></ol>
+  </details>
+</main>
+
+<footer>
+  <p>RPC requests made by this page: <span id="rpc-count">0</span>. Allowed methods: eth_chainId, eth_blockNumber, eth_getBlockByNumber,
+    eth_call, eth_getCode, eth_getTransactionCount. Uses ethers 6.17.0 (MIT), vendored in <code>vendor/</code>.</p>
+</footer>
+
+<script type="application/json" id="config-fallback">
+{
+  "network": "Pharos Atlantic testnet",
+  "rpc": "https://atlantic.dplabs-internal.com",
+  "chainId": 688689,
+  "leash": "",
+  "treasuryOps": "",
+  "registry": "0x6971878d08a820dcd2ac83a879752788ade4f6c5",
+  "explorer": "https://atlantic.pharosscan.xyz",
+  "knownAgents": [
+    { "label": "A", "name": "active mandate, rebalance only", "address": "" },
+    { "label": "B", "name": "vetoed by its guardian", "address": "" },
+    { "label": "C", "name": "no mandate installed", "address": "" }
+  ],
+  "samplePayerData": ""
+}
+</script>
+<script src="vendor/ethers-6.17.0.umd.min.js"></script>
+<script src="leash-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

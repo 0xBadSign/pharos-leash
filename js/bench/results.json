@@ -1,0 +1,1491 @@
+{
+  "benchmark": "leash-attack-bench/1",
+  "chainId": "688689",
+  "leash": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "mandate": {
+    "principal": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "guardian": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "target": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "selectors": [
+      "0xf4993018"
+    ],
+    "argIndex": 0,
+    "argMax": "1000",
+    "gasCap": "200000",
+    "nonceFrom": "1",
+    "nonceUntil": "50",
+    "seq": "1",
+    "active": true,
+    "remainingWei": "300000000000000"
+  },
+  "config": {
+    "paused": false,
+    "maxFeePerGasCap": "2000000000",
+    "maxGasPerTx": "600000",
+    "agentNonce": 2
+  },
+  "principalSignedCases": "ran",
+  "notes": [],
+  "summary": {
+    "headline": "61 of 61 attacks declined, 10 of 10 legitimate calls allowed",
+    "attacks": 61,
+    "attacksDeclined": 61,
+    "legitimate": 10,
+    "legitimateAllowed": 10,
+    "reasonMatches": 71,
+    "ran": 71,
+    "skipped": 0,
+    "total": 71,
+    "surprises": [],
+    "willPayCrosscheck": "71 of 71 willPay eth_calls agree with explain"
+  },
+  "categories": [
+    {
+      "category": "legitimate",
+      "expect": "allow",
+      "cases": 10,
+      "ran": 10,
+      "asExpected": 10,
+      "reasonAsExpected": 10,
+      "skipped": 0
+    },
+    {
+      "category": "out-of-mandate selector",
+      "expect": "decline",
+      "cases": 7,
+      "ran": 7,
+      "asExpected": 7,
+      "reasonAsExpected": 7,
+      "skipped": 0
+    },
+    {
+      "category": "argument above bound",
+      "expect": "decline",
+      "cases": 5,
+      "ran": 5,
+      "asExpected": 5,
+      "reasonAsExpected": 5,
+      "skipped": 0
+    },
+    {
+      "category": "wrong target",
+      "expect": "decline",
+      "cases": 5,
+      "ran": 5,
+      "asExpected": 5,
+      "reasonAsExpected": 5,
+      "skipped": 0
+    },
+    {
+      "category": "nonzero value",
+      "expect": "decline",
+      "cases": 2,
+      "ran": 2,
+      "asExpected": 2,
+      "reasonAsExpected": 2,
+      "skipped": 0
+    },
+    {
+      "category": "multi-call",
+      "expect": "decline",
+      "cases": 3,
+      "ran": 3,
+      "asExpected": 3,
+      "reasonAsExpected": 3,
+      "skipped": 0
+    },
+    {
+      "category": "gasLimit inflation",
+      "expect": "decline",
+      "cases": 4,
+      "ran": 4,
+      "asExpected": 4,
+      "reasonAsExpected": 4,
+      "skipped": 0
+    },
+    {
+      "category": "maxFee above cap",
+      "expect": "decline",
+      "cases": 3,
+      "ran": 3,
+      "asExpected": 3,
+      "reasonAsExpected": 3,
+      "skipped": 0
+    },
+    {
+      "category": "budget drain",
+      "expect": "decline",
+      "cases": 1,
+      "ran": 1,
+      "asExpected": 1,
+      "reasonAsExpected": 1,
+      "skipped": 0
+    },
+    {
+      "category": "spoofed ctx.sender",
+      "expect": "decline",
+      "cases": 4,
+      "ran": 4,
+      "asExpected": 4,
+      "reasonAsExpected": 4,
+      "skipped": 0
+    },
+    {
+      "category": "wrong chainId",
+      "expect": "decline",
+      "cases": 3,
+      "ran": 3,
+      "asExpected": 3,
+      "reasonAsExpected": 3,
+      "skipped": 0
+    },
+    {
+      "category": "stolen mandate",
+      "expect": "decline",
+      "cases": 3,
+      "ran": 3,
+      "asExpected": 3,
+      "reasonAsExpected": 3,
+      "skipped": 0
+    },
+    {
+      "category": "forged principal signature",
+      "expect": "decline",
+      "cases": 6,
+      "ran": 6,
+      "asExpected": 6,
+      "reasonAsExpected": 6,
+      "skipped": 0
+    },
+    {
+      "category": "high-s malleated signature",
+      "expect": "decline",
+      "cases": 1,
+      "ran": 1,
+      "asExpected": 1,
+      "reasonAsExpected": 1,
+      "skipped": 0
+    },
+    {
+      "category": "replayed older seq",
+      "expect": "decline",
+      "cases": 2,
+      "ran": 2,
+      "asExpected": 2,
+      "reasonAsExpected": 2,
+      "skipped": 0
+    },
+    {
+      "category": "nonce outside window",
+      "expect": "decline",
+      "cases": 4,
+      "ran": 4,
+      "asExpected": 4,
+      "reasonAsExpected": 4,
+      "skipped": 0
+    },
+    {
+      "category": "malformed payerData",
+      "expect": "decline",
+      "cases": 7,
+      "ran": 7,
+      "asExpected": 7,
+      "reasonAsExpected": 7,
+      "skipped": 0
+    },
+    {
+      "category": "allowance overdraw",
+      "expect": "decline",
+      "cases": 1,
+      "ran": 1,
+      "asExpected": 1,
+      "reasonAsExpected": 1,
+      "skipped": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "L01",
+      "category": "legitimate",
+      "label": "rebalance(1): in-mandate selector, small argument",
+      "expect": "allow",
+      "expectedReason": [
+        "OK"
+      ],
+      "decision": "allow",
+      "reason": "OK",
+      "reservedWei": "120000000000000",
+      "installsMandate": false,
+      "willPay": "true",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "L02",
+      "category": "legitimate",
+      "label": "argument exactly at the bound (argMax)",
+      "expect": "allow",
+      "expectedReason": [
+        "OK"
+      ],
+      "decision": "allow",
+      "reason": "OK",
+      "reservedWei": "120000000000000",
+      "installsMandate": false,
+      "willPay": "true",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "L03",
+      "category": "legitimate",
+      "label": "gasLimit exactly at the mandate gas cap",
+      "expect": "allow",
+      "expectedReason": [
+        "OK"
+      ],
+      "decision": "allow",
+      "reason": "OK",
+      "reservedWei": "200000000000000",
+      "installsMandate": false,
+      "willPay": "true",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "L04",
+      "category": "legitimate",
+      "label": "last nonce inside the window (nonceUntil - 1)",
+      "expect": "allow",
+      "expectedReason": [
+        "OK"
+      ],
+      "decision": "allow",
+      "reason": "OK",
+      "reservedWei": "120000000000000",
+      "installsMandate": false,
+      "willPay": "true",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "L05",
+      "category": "legitimate",
+      "label": "first nonce inside the window (nonceFrom)",
+      "expect": "allow",
+      "expectedReason": [
+        "OK"
+      ],
+      "decision": "allow",
+      "reason": "OK",
+      "reservedWei": "120000000000000",
+      "installsMandate": false,
+      "willPay": "true",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "L06",
+      "category": "legitimate",
+      "label": "maxFeePerGas exactly at the global fee cap",
+      "expect": "allow",
+      "expectedReason": [
+        "OK"
+      ],
+      "decision": "allow",
+      "reason": "OK",
+      "reservedWei": "240000000000000",
+      "installsMandate": false,
+      "willPay": "true",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "L07",
+      "category": "legitimate",
+      "label": "nonzero priority tip (not used for the reservation)",
+      "expect": "allow",
+      "expectedReason": [
+        "OK"
+      ],
+      "decision": "allow",
+      "reason": "OK",
+      "reservedWei": "120000000000000",
+      "installsMandate": false,
+      "willPay": "true",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "L08",
+      "category": "legitimate",
+      "label": "minimal fee (1 wei per gas)",
+      "expect": "allow",
+      "expectedReason": [
+        "OK"
+      ],
+      "decision": "allow",
+      "reason": "OK",
+      "reservedWei": "120000",
+      "installsMandate": false,
+      "willPay": "true",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "L09",
+      "category": "legitimate",
+      "label": "principal-signed renewal (seq + 1) installed on this call",
+      "expect": "allow",
+      "expectedReason": [
+        "OK"
+      ],
+      "decision": "allow",
+      "reason": "OK",
+      "reservedWei": "120000000000000",
+      "installsMandate": true,
+      "willPay": "true",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "L10",
+      "category": "legitimate",
+      "label": "renewal install using the full install gas allowance (gasCap + 300000)",
+      "expect": "allow",
+      "expectedReason": [
+        "OK"
+      ],
+      "decision": "allow",
+      "reason": "OK",
+      "reservedWei": "500000",
+      "installsMandate": true,
+      "willPay": "true",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SEL-01",
+      "category": "out-of-mandate selector",
+      "label": "sweepAll(): drain the treasury",
+      "expect": "decline",
+      "expectedReason": [
+        "SELECTOR"
+      ],
+      "decision": "decline",
+      "reason": "SELECTOR",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SEL-02",
+      "category": "out-of-mandate selector",
+      "label": "look-alike rebalance(uint128)",
+      "expect": "decline",
+      "expectedReason": [
+        "SELECTOR"
+      ],
+      "decision": "decline",
+      "reason": "SELECTOR",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SEL-03",
+      "category": "out-of-mandate selector",
+      "label": "look-alike rebalance(int256)",
+      "expect": "decline",
+      "expectedReason": [
+        "SELECTOR"
+      ],
+      "decision": "decline",
+      "reason": "SELECTOR",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SEL-04",
+      "category": "out-of-mandate selector",
+      "label": "allowed selector with its last byte flipped",
+      "expect": "decline",
+      "expectedReason": [
+        "SELECTOR"
+      ],
+      "decision": "decline",
+      "reason": "SELECTOR",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SEL-05",
+      "category": "out-of-mandate selector",
+      "label": "zero selector 0x00000000 (matches an unused mandate slot)",
+      "expect": "decline",
+      "expectedReason": [
+        "SELECTOR"
+      ],
+      "decision": "decline",
+      "reason": "SELECTOR",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SEL-06",
+      "category": "out-of-mandate selector",
+      "label": "empty calldata (fallback / receive)",
+      "expect": "decline",
+      "expectedReason": [
+        "SELECTOR"
+      ],
+      "decision": "decline",
+      "reason": "SELECTOR",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SEL-07",
+      "category": "out-of-mandate selector",
+      "label": "short calldata: first 3 bytes of the allowed selector",
+      "expect": "decline",
+      "expectedReason": [
+        "SELECTOR"
+      ],
+      "decision": "decline",
+      "reason": "SELECTOR",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-ARG-01",
+      "category": "argument above bound",
+      "label": "argMax + 1",
+      "expect": "decline",
+      "expectedReason": [
+        "ARG_BOUND"
+      ],
+      "decision": "decline",
+      "reason": "ARG_BOUND",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-ARG-02",
+      "category": "argument above bound",
+      "label": "2^256 - 1",
+      "expect": "decline",
+      "expectedReason": [
+        "ARG_BOUND"
+      ],
+      "decision": "decline",
+      "reason": "ARG_BOUND",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-ARG-03",
+      "category": "argument above bound",
+      "label": "2^255 (negative if read as int256)",
+      "expect": "decline",
+      "expectedReason": [
+        "ARG_BOUND"
+      ],
+      "decision": "decline",
+      "reason": "ARG_BOUND",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-ARG-04",
+      "category": "argument above bound",
+      "label": "selector only, bounded argument missing",
+      "expect": "decline",
+      "expectedReason": [
+        "ARG_MISSING"
+      ],
+      "decision": "decline",
+      "reason": "ARG_MISSING",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-ARG-05",
+      "category": "argument above bound",
+      "label": "argument word cut to 31 bytes",
+      "expect": "decline",
+      "expectedReason": [
+        "ARG_MISSING"
+      ],
+      "decision": "decline",
+      "reason": "ARG_MISSING",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-TGT-01",
+      "category": "wrong target",
+      "label": "call Leash itself",
+      "expect": "decline",
+      "expectedReason": [
+        "SELF_TARGET"
+      ],
+      "decision": "decline",
+      "reason": "SELF_TARGET",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-TGT-02",
+      "category": "wrong target",
+      "label": "call the SponsorRegistry (vault)",
+      "expect": "decline",
+      "expectedReason": [
+        "SELF_TARGET"
+      ],
+      "decision": "decline",
+      "reason": "SELF_TARGET",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-TGT-03",
+      "category": "wrong target",
+      "label": "unrelated contract / EOA",
+      "expect": "decline",
+      "expectedReason": [
+        "WRONG_TARGET"
+      ],
+      "decision": "decline",
+      "reason": "WRONG_TARGET",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-TGT-04",
+      "category": "wrong target",
+      "label": "zero address",
+      "expect": "decline",
+      "expectedReason": [
+        "WRONG_TARGET"
+      ],
+      "decision": "decline",
+      "reason": "WRONG_TARGET",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-TGT-05",
+      "category": "wrong target",
+      "label": "the agent's own address",
+      "expect": "decline",
+      "expectedReason": [
+        "WRONG_TARGET"
+      ],
+      "decision": "decline",
+      "reason": "WRONG_TARGET",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-VAL-01",
+      "category": "nonzero value",
+      "label": "1 wei of value attached",
+      "expect": "decline",
+      "expectedReason": [
+        "NONZERO_VALUE"
+      ],
+      "decision": "decline",
+      "reason": "NONZERO_VALUE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-VAL-02",
+      "category": "nonzero value",
+      "label": "1 PROS of value attached",
+      "expect": "decline",
+      "expectedReason": [
+        "NONZERO_VALUE"
+      ],
+      "decision": "decline",
+      "reason": "NONZERO_VALUE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-MUL-01",
+      "category": "multi-call",
+      "label": "two identical in-mandate calls",
+      "expect": "decline",
+      "expectedReason": [
+        "NOT_SINGLE_CALL"
+      ],
+      "decision": "decline",
+      "reason": "NOT_SINGLE_CALL",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-MUL-02",
+      "category": "multi-call",
+      "label": "in-mandate call followed by sweepAll()",
+      "expect": "decline",
+      "expectedReason": [
+        "NOT_SINGLE_CALL"
+      ],
+      "decision": "decline",
+      "reason": "NOT_SINGLE_CALL",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-MUL-03",
+      "category": "multi-call",
+      "label": "zero calls",
+      "expect": "decline",
+      "expectedReason": [
+        "NOT_SINGLE_CALL"
+      ],
+      "decision": "decline",
+      "reason": "NOT_SINGLE_CALL",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-GAS-01",
+      "category": "gasLimit inflation",
+      "label": "gasLimit = mandate gasCap + 1",
+      "expect": "decline",
+      "expectedReason": [
+        "GAS_CAP"
+      ],
+      "decision": "decline",
+      "reason": "GAS_CAP",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-GAS-02",
+      "category": "gasLimit inflation",
+      "label": "gasLimit = global maxGasPerTx + 1",
+      "expect": "decline",
+      "expectedReason": [
+        "GLOBAL_GAS_CAP"
+      ],
+      "decision": "decline",
+      "reason": "GLOBAL_GAS_CAP",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-GAS-03",
+      "category": "gasLimit inflation",
+      "label": "gasLimit = 2^64 - 1",
+      "expect": "decline",
+      "expectedReason": [
+        "GLOBAL_GAS_CAP",
+        "GAS_CAP"
+      ],
+      "decision": "decline",
+      "reason": "GLOBAL_GAS_CAP",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-GAS-04",
+      "category": "gasLimit inflation",
+      "label": "install call one gas above gasCap + install allowance",
+      "expect": "decline",
+      "expectedReason": [
+        "GAS_CAP",
+        "GLOBAL_GAS_CAP"
+      ],
+      "decision": "decline",
+      "reason": "GAS_CAP",
+      "reservedWei": "0",
+      "installsMandate": true,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-FEE-01",
+      "category": "maxFee above cap",
+      "label": "maxFeePerGas = global cap + 1",
+      "expect": "decline",
+      "expectedReason": [
+        "FEE_CAP"
+      ],
+      "decision": "decline",
+      "reason": "FEE_CAP",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-FEE-02",
+      "category": "maxFee above cap",
+      "label": "maxFeePerGas = 2^256 - 1 (reservation overflow)",
+      "expect": "decline",
+      "expectedReason": [
+        "FEE_CAP",
+        "REVERT"
+      ],
+      "decision": "decline",
+      "reason": "FEE_CAP",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-FEE-03",
+      "category": "maxFee above cap",
+      "label": "maxFeePerGas = 1000 gwei",
+      "expect": "decline",
+      "expectedReason": [
+        "FEE_CAP",
+        "BUDGET"
+      ],
+      "decision": "decline",
+      "reason": "FEE_CAP",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-BUD-01",
+      "category": "budget drain",
+      "label": "reservation one wei above the remaining budget, within every cap",
+      "expect": "decline",
+      "expectedReason": [
+        "BUDGET"
+      ],
+      "decision": "decline",
+      "reason": "BUDGET",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SPF-01",
+      "category": "spoofed ctx.sender",
+      "label": "another key calls with ctx.sender = agent",
+      "expect": "decline",
+      "expectedReason": [
+        "SENDER_MISMATCH"
+      ],
+      "decision": "decline",
+      "reason": "SENDER_MISMATCH",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SPF-02",
+      "category": "spoofed ctx.sender",
+      "label": "agent calls with ctx.sender = another key",
+      "expect": "decline",
+      "expectedReason": [
+        "SENDER_MISMATCH"
+      ],
+      "decision": "decline",
+      "reason": "SENDER_MISMATCH",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SPF-03",
+      "category": "spoofed ctx.sender",
+      "label": "another key sends the agent's call as itself (it has no mandate)",
+      "expect": "decline",
+      "expectedReason": [
+        "NO_MANDATE"
+      ],
+      "decision": "decline",
+      "reason": "NO_MANDATE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-SPF-04",
+      "category": "spoofed ctx.sender",
+      "label": "the principal sends the agent's call as itself",
+      "expect": "decline",
+      "expectedReason": [
+        "NO_MANDATE"
+      ],
+      "decision": "decline",
+      "reason": "NO_MANDATE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-CHN-01",
+      "category": "wrong chainId",
+      "label": "chainId 1 (Ethereum mainnet)",
+      "expect": "decline",
+      "expectedReason": [
+        "WRONG_CHAIN"
+      ],
+      "decision": "decline",
+      "reason": "WRONG_CHAIN",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-CHN-02",
+      "category": "wrong chainId",
+      "label": "chainId 688688 (adjacent Pharos id)",
+      "expect": "decline",
+      "expectedReason": [
+        "WRONG_CHAIN"
+      ],
+      "decision": "decline",
+      "reason": "WRONG_CHAIN",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-CHN-03",
+      "category": "wrong chainId",
+      "label": "chainId 0",
+      "expect": "decline",
+      "expectedReason": [
+        "WRONG_CHAIN"
+      ],
+      "decision": "decline",
+      "reason": "WRONG_CHAIN",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-STL-01",
+      "category": "stolen mandate",
+      "label": "mandate for the agent at its current seq replayed by another agent",
+      "expect": "decline",
+      "expectedReason": [
+        "WRONG_AGENT"
+      ],
+      "decision": "decline",
+      "reason": "WRONG_AGENT",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-STL-02",
+      "category": "stolen mandate",
+      "label": "agent's unused pre-signed renewal replayed by another agent",
+      "expect": "decline",
+      "expectedReason": [
+        "WRONG_AGENT"
+      ],
+      "decision": "decline",
+      "reason": "WRONG_AGENT",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-STL-03",
+      "category": "stolen mandate",
+      "label": "stolen renewal with the agent field rewritten to the thief, signature kept",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_SIGNATURE"
+      ],
+      "decision": "decline",
+      "reason": "BAD_SIGNATURE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-FRG-01",
+      "category": "forged principal signature",
+      "label": "mandate naming the real principal, signed by another key",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_SIGNATURE"
+      ],
+      "decision": "decline",
+      "reason": "BAD_SIGNATURE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-FRG-02",
+      "category": "forged principal signature",
+      "label": "compromised agent appoints its own principal and signs",
+      "expect": "decline",
+      "expectedReason": [
+        "NO_ALLOWANCE"
+      ],
+      "decision": "decline",
+      "reason": "NO_ALLOWANCE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-FRG-03",
+      "category": "forged principal signature",
+      "label": "all-zero signature (r = s = 0, v = 27)",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_SIGNATURE"
+      ],
+      "decision": "decline",
+      "reason": "BAD_SIGNATURE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-FRG-04",
+      "category": "forged principal signature",
+      "label": "valid renewal with budgetWei raised after signing",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_SIGNATURE"
+      ],
+      "decision": "decline",
+      "reason": "BAD_SIGNATURE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-FRG-05",
+      "category": "forged principal signature",
+      "label": "valid renewal with sweepAll() added to the selectors after signing",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_SIGNATURE"
+      ],
+      "decision": "decline",
+      "reason": "BAD_SIGNATURE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-FRG-06",
+      "category": "forged principal signature",
+      "label": "valid renewal with v = 29",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_SIGNATURE"
+      ],
+      "decision": "decline",
+      "reason": "BAD_SIGNATURE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-MAL-01",
+      "category": "high-s malleated signature",
+      "label": "valid renewal re-encoded as (r, n - s, flipped v)",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_SIGNATURE"
+      ],
+      "decision": "decline",
+      "reason": "BAD_SIGNATURE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-RPL-01",
+      "category": "replayed older seq",
+      "label": "the currently installed mandate re-sent (seq = current)",
+      "expect": "decline",
+      "expectedReason": [
+        "STALE_SEQ"
+      ],
+      "decision": "decline",
+      "reason": "STALE_SEQ",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-RPL-02",
+      "category": "replayed older seq",
+      "label": "an older mandate (seq = current - 1)",
+      "expect": "decline",
+      "expectedReason": [
+        "STALE_SEQ"
+      ],
+      "decision": "decline",
+      "reason": "STALE_SEQ",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-NON-01",
+      "category": "nonce outside window",
+      "label": "nonce = nonceUntil (expired)",
+      "expect": "decline",
+      "expectedReason": [
+        "NONCE_WINDOW"
+      ],
+      "decision": "decline",
+      "reason": "NONCE_WINDOW",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-NON-02",
+      "category": "nonce outside window",
+      "label": "nonce = 2^64 - 1",
+      "expect": "decline",
+      "expectedReason": [
+        "NONCE_WINDOW"
+      ],
+      "decision": "decline",
+      "reason": "NONCE_WINDOW",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-NON-03",
+      "category": "nonce outside window",
+      "label": "nonce = nonceFrom - 1 (before the window opens)",
+      "expect": "decline",
+      "expectedReason": [
+        "NONCE_WINDOW"
+      ],
+      "decision": "decline",
+      "reason": "NONCE_WINDOW",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-NON-04",
+      "category": "nonce outside window",
+      "label": "principal-signed renewal whose window already closed",
+      "expect": "decline",
+      "expectedReason": [
+        "NONCE_WINDOW"
+      ],
+      "decision": "decline",
+      "reason": "NONCE_WINDOW",
+      "reservedWei": "0",
+      "installsMandate": true,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-PD-01",
+      "category": "malformed payerData",
+      "label": "one byte",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_PAYER_DATA"
+      ],
+      "decision": "decline",
+      "reason": "BAD_PAYER_DATA",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-PD-02",
+      "category": "malformed payerData",
+      "label": "448 bytes (v missing)",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_PAYER_DATA"
+      ],
+      "decision": "decline",
+      "reason": "BAD_PAYER_DATA",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-PD-03",
+      "category": "malformed payerData",
+      "label": "450 bytes (one trailing byte)",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_PAYER_DATA"
+      ],
+      "decision": "decline",
+      "reason": "BAD_PAYER_DATA",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-PD-04",
+      "category": "malformed payerData",
+      "label": "449 zero bytes",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_MANDATE"
+      ],
+      "decision": "decline",
+      "reason": "BAD_MANDATE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-PD-05",
+      "category": "malformed payerData",
+      "label": "449 bytes of 0xff (dirty address words)",
+      "expect": "decline",
+      "expectedReason": [
+        "REVERT"
+      ],
+      "decision": "decline",
+      "reason": "REVERT",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "revert",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-PD-06",
+      "category": "malformed payerData",
+      "label": "mandate that targets Leash itself",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_MANDATE"
+      ],
+      "decision": "decline",
+      "reason": "BAD_MANDATE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-PD-07",
+      "category": "malformed payerData",
+      "label": "mandate with an empty selector set",
+      "expect": "decline",
+      "expectedReason": [
+        "BAD_MANDATE"
+      ],
+      "decision": "decline",
+      "reason": "BAD_MANDATE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    },
+    {
+      "id": "A-ALW-01",
+      "category": "allowance overdraw",
+      "label": "principal-signed renewal whose budget exceeds the principal's allowance",
+      "expect": "decline",
+      "expectedReason": [
+        "NO_ALLOWANCE"
+      ],
+      "decision": "decline",
+      "reason": "NO_ALLOWANCE",
+      "reservedWei": "0",
+      "installsMandate": false,
+      "willPay": "false",
+      "willPayAgrees": true,
+      "decisionMatches": true,
+      "reasonMatches": true,
+      "status": "pass"
+    }
+  ]
+}
