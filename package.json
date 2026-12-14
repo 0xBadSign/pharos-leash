@@ -1,0 +1,18 @@
+{
+  "name": "pharos-leash",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mandate-bound gas sponsorship for AI agents on Pharos (type 0x53 willPay policy)",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=18.18.0" },
+  "scripts": {
+    "leash": "node js/cli.mjs",
+    "status": "node js/cli.mjs status",
+    "boundaries": "node js/cli.mjs boundaries",
+    "verify": "node js/cli.mjs verify",
+    "test:contracts": "forge test",
+    "test:js": "node js/selftest.mjs"
+  },
+  "dependencies": { "ethers": "6.17.0" }
+}
