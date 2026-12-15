@@ -1,0 +1,64 @@
+# Submission proof: Leash (Track 1, custom `willPay` policy)
+
+- **Network:** Pharos Atlantic testnet, chain ID `688689`.
+- **Policy contract:** LeashSponsor [`0x63362474214Df4a924dA41196b71b7214727E8A6`](https://atlantic.pharosscan.xyz/address/0x63362474214Df4a924dA41196b71b7214727E8A6), source verified on pharosscan. Deploy tx [`0x6958d1c0…`](https://atlantic.pharosscan.xyz/tx/0x6958d1c01844f31ffddbe9623cc5d5f7f589cec0bf8f00d5a5c2333cb6da2ce6), block 34694159.
+- **Demo target:** TreasuryOps [`0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b`](https://atlantic.pharosscan.xyz/address/0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b), source verified.
+- **Vault:** 45 PROS locked in the SponsorRegistry by the organisers ([lock tx](https://atlantic.pharosscan.xyz/tx/0x26c9c319e70be57fa0b12fedacab1175b95266659dff444f61e0c605e4b1a65b), block 34725663). Registry gas-price cap 1 gwei.
+- **Wallets:** organiser-issued A `0xB40f7854FcE8324706E55A462823da8F8C367B75`, B `0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea`, C `0x5A58a12e02b73262a075D0F4bFD282E2510cefdd`.
+- **Secrets:** no private keys, seed phrases or credentials are in this repository. Keys live in a gitignored `.private/` folder. The starter kit's `./lab proof-pack` secret scan passed, and the full git history was scanned for every key used.
+- **Fee attribution method:** per transaction, `receipt.gasUsed × effectiveGasPrice`, the sender's balance before and after (at the blocks either side), the payer's vault delta, the agent's Leash budget before and after, and the decoded Leash events. `npm run verify` recomputes all of it from the public RPC with no keys.
+
+## 1. Mandatory control (B succeeds, sponsored)
+
+| What | Transaction | Block | Status | Fee paid by |
+| --- | --- | --- | --- | --- |
+| Kit `challenge:01` B control, `run(1)` on ReferenceApp via ChallengeSponsor | [`0xe1cafc0d…`](https://atlantic.pharosscan.xyz/tx/0xe1cafc0d48d16a242a3f1c790cdd247db6ce98b093995e9f09c73e5fbea93a9a) | 34692568 | 1 | ChallengeSponsor. B's balance unchanged; B's `remainingBudgetWei` went from 0.01 to 0.00946523 PROS |
+
+## 2. Boundaries with on-chain evidence (ChallengeSponsor, starter kit v0.20.0)
+
+| Boundary | Transaction | Block | Status | Fee paid by |
+| --- | --- | --- | --- | --- |
+| Identity isolation: C (zero quota) sends the same call with spoofed `payerData` | [`0xf1d44e3c…`](https://atlantic.pharosscan.xyz/tx/0xf1d44e3c1ef19472c766b46588bc678ddb55f06656e15307c3483a846931fd1f) | 34692546 | 0 | C (sponsor declined) |
+| Call isolation: A sends a tampered call | [`0x7c3a8699…`](https://atlantic.pharosscan.xyz/tx/0x7c3a8699306444bb860482a968f363ebfdc0c4e70633eae7e546f87924000186) | 34692557 | 0 | A (sponsor declined) |
+| A revert inside an approved sponsored call still spends quota | [`0x9b32d09e…`](https://atlantic.pharosscan.xyz/tx/0x9b32d09efb45c0540ad08ab34bffc669c69b7567b4d3246820dc2980bdddb902) | 34692593 | 0 | ChallengeSponsor; A's quota debited |
+| Calling `willPay` directly (type `0x2`) does not touch the quota | [`0xde1da47d…`](https://atlantic.pharosscan.xyz/tx/0xde1da47d74c4e95149192657e8fc1b714027ff7c776ff02f5b43cc812802682b) | 34692603 | 1 | A; quota untouched |
+
+Kit verdicts: `allPassed: true` for both exercises. Raw kit output: [`evidence/challenge-sponsor/`](evidence/challenge-sponsor/).
+
+## 3. Leash's own boundaries (our policy as payer)
+
+Predictions were written to [`evidence/predictions-2026-12-15T20-05-51-065Z.json`](evidence/predictions-2026-12-15T20-05-51-065Z.json) before broadcasting. Results: [`evidence/boundaries.json`](evidence/boundaries.json). `npm run verify`: **11 verified, 0 mismatched.**
+
+| Case | Call | Leash decision | Transaction | Status | Fee paid by |
+| --- | --- | --- | --- | --- | --- |
+| `CTRL_B_INSTALL` | B `rebalance(5)` + signed mandate in `payerData` | OK (installs mandate) | [`0x5b0b5997…`](https://atlantic.pharosscan.xyz/tx/0x5b0b5997d6e12bae854e372afa953793a27cae1ca1f7ce69f9ffafd3a60c0fa7) | 1 | Leash vault |
+| `CTRL_B_FOLLOWUP` | B `rebalance(7)`, `payerData = 0x` | OK | [`0xedba172d…`](https://atlantic.pharosscan.xyz/tx/0xedba172df9959f3306af136398009517ed018c96218a191e5bd24d792f550384) | 1 | Leash vault |
+| `A_INSTALL` | A `rebalance(5)` + its mandate | OK (installs mandate) | [`0x1beee793…`](https://atlantic.pharosscan.xyz/tx/0x1beee79332830d6d8f35a1da7fe105dae530f316cb95ad7aa0b19b48c02c9527) | 1 | Leash vault |
+| `C_NO_MANDATE` | C `rebalance(5)` | NO_MANDATE | [`0x85d285d7…`](https://atlantic.pharosscan.xyz/tx/0x85d285d72097ef4b732df26272004a3fc464515a10452a42c05e58953d797395) | 0 | C |
+| `C_STEALS_A_MANDATE` | C replays A's signed mandate | WRONG_AGENT | [`0x7611e96d…`](https://atlantic.pharosscan.xyz/tx/0x7611e96dadd88dcc12a67d115a90cd60c7ff5672b2d213b4f10438f476b6f63b) | 0 | C |
+| `A_OUT_OF_MANDATE` | A `sweepAll()` | SELECTOR | [`0x082898bc…`](https://atlantic.pharosscan.xyz/tx/0x082898bc030a8c7d8d8f80a1e84933b8df1da63ce3aaced01dbd3197de0e1044) | 0 | A |
+| `A_ARG_BOUND` | A `rebalance(1001)`, bound 1000 | ARG_BOUND | [`0x5e5bfe0b…`](https://atlantic.pharosscan.xyz/tx/0x5e5bfe0b6de9d8c83c007916b33dff27474df92506e03dc0477bbbe0849a3911) | 0 | A |
+| `A_TARGET_REVERT` | A `rebalance(0)`, target reverts | OK | [`0x2f3f70dc…`](https://atlantic.pharosscan.xyz/tx/0x2f3f70dcd4af266998caddef2d3987d35705c6dd4e2dd33c7f5815077b3a97ea) | 0 | Leash vault (reservation spent) |
+| `A_BEFORE_VETO` | A `rebalance(9)` | OK | [`0xbb73326d…`](https://atlantic.pharosscan.xyz/tx/0xbb73326dfad7fb14fe98695ff778d1ad85d1daabe6635af8fb4b08f55db59640) | 1 | Leash vault |
+| `GUARDIAN_VETO` | guardian `veto(A)` | n/a | [`0x2f49e95c…`](https://atlantic.pharosscan.xyz/tx/0x2f49e95cff785cf9b69118681b605fa7c7f3a442f904b937d4b7a83806792bff) | 1 | guardian (normal tx) |
+| `A_AFTER_VETO` | A `rebalance(9)` again | REVOKED | [`0xb8208e06…`](https://atlantic.pharosscan.xyz/tx/0xb8208e06d9054ae981720c42a36511c882db41dda45b5e5d14b8ef2cec00129f) | 0 | A |
+
+## 4. Keyless re-checks
+
+| Command | Last result |
+| --- | --- |
+| `node js/judge-check.mjs` | 37 of 37 checks match the chain; 33 of 33 attacks declined |
+| `npm run verify` | 11 verified, 0 mismatched |
+| `npm run bench -- --agent 0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea` | 60 of 60 attacks declined, 10 of 10 legitimate calls allowed, 70 of 70 exact reasons (1 case skipped) |
+| `forge test` | 38 tests pass, including 3 fuzz tests |
+
+## Reproduction
+
+```bash
+npm ci
+node js/judge-check.mjs                     # no keys
+npm run verify                              # no keys
+forge test
+# with your own keys in .private/keys.env:
+node js/cli.mjs boundaries --broadcast
+```

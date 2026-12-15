@@ -1,44 +1,44 @@
 {
   "benchmark": "leash-attack-bench/1",
   "chainId": "688689",
-  "leash": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
-  "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "leash": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+  "agent": "0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea",
   "mandate": {
-    "principal": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
-    "guardian": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-    "target": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "principal": "0x3340026EFC338409cd0c8EDfa03095d76c1ae38e",
+    "guardian": "0x737C4e2fBEB9232E786bBc1c76c9F4A28fCb0ED8",
+    "target": "0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b",
     "selectors": [
       "0xf4993018"
     ],
     "argIndex": 0,
     "argMax": "1000",
-    "gasCap": "200000",
-    "nonceFrom": "1",
-    "nonceUntil": "50",
+    "gasCap": "150000",
+    "nonceFrom": "2",
+    "nonceUntil": "52",
     "seq": "1",
     "active": true,
-    "remainingWei": "300000000000000"
+    "remainingWei": "2950000000000000"
   },
   "config": {
     "paused": false,
     "maxFeePerGasCap": "2000000000",
     "maxGasPerTx": "600000",
-    "agentNonce": 2
+    "agentNonce": 8
   },
   "principalSignedCases": "ran",
   "notes": [],
   "summary": {
-    "headline": "61 of 61 attacks declined, 10 of 10 legitimate calls allowed",
-    "attacks": 61,
-    "attacksDeclined": 61,
+    "headline": "60 of 60 attacks declined, 10 of 10 legitimate calls allowed",
+    "attacks": 60,
+    "attacksDeclined": 60,
     "legitimate": 10,
     "legitimateAllowed": 10,
-    "reasonMatches": 71,
-    "ran": 71,
-    "skipped": 0,
+    "reasonMatches": 70,
+    "ran": 70,
+    "skipped": 1,
     "total": 71,
     "surprises": [],
-    "willPayCrosscheck": "71 of 71 willPay eth_calls agree with explain"
+    "willPayCrosscheck": "70 of 70 willPay eth_calls agree with explain"
   },
   "categories": [
     {
@@ -117,10 +117,10 @@
       "category": "budget drain",
       "expect": "decline",
       "cases": 1,
-      "ran": 1,
-      "asExpected": 1,
-      "reasonAsExpected": 1,
-      "skipped": 0
+      "ran": 0,
+      "asExpected": 0,
+      "reasonAsExpected": 0,
+      "skipped": 1
     },
     {
       "category": "spoofed ctx.sender",
@@ -251,7 +251,7 @@
       ],
       "decision": "allow",
       "reason": "OK",
-      "reservedWei": "200000000000000",
+      "reservedWei": "150000000000000",
       "installsMandate": false,
       "willPay": "true",
       "willPayAgrees": true,
@@ -377,7 +377,7 @@
       ],
       "decision": "allow",
       "reason": "OK",
-      "reservedWei": "500000",
+      "reservedWei": "450000",
       "installsMandate": true,
       "willPay": "true",
       "willPayAgrees": true,
@@ -919,15 +919,8 @@
       "expectedReason": [
         "BUDGET"
       ],
-      "decision": "decline",
-      "reason": "BUDGET",
-      "reservedWei": "0",
-      "installsMandate": false,
-      "willPay": "false",
-      "willPayAgrees": true,
-      "decisionMatches": true,
-      "reasonMatches": true,
-      "status": "pass"
+      "status": "skipped",
+      "skipReason": "remaining budget cannot be exceeded within the mandate gas cap and global fee cap"
     },
     {
       "id": "A-SPF-01",

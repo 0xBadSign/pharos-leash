@@ -1,0 +1,120 @@
+{
+  "runId": "2026-12-15T20-05-51-065Z",
+  "leash": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+  "predictions": [
+    {
+      "id": "CTRL_B_INSTALL",
+      "agent": "B",
+      "call": "rebalance(5)",
+      "expect": {
+        "preview": "OK",
+        "status": 1,
+        "whoPaid": "PAYER"
+      },
+      "claim": "B installs its signed mandate inside its first 0x53; Leash pays, B balance unchanged, budget debited by gasLimit*maxFee."
+    },
+    {
+      "id": "CTRL_B_FOLLOWUP",
+      "agent": "B",
+      "call": "rebalance(7)",
+      "expect": {
+        "preview": "OK",
+        "status": 1,
+        "whoPaid": "PAYER"
+      },
+      "claim": "Second B call with payerData 0x uses the stored mandate."
+    },
+    {
+      "id": "A_INSTALL",
+      "agent": "A",
+      "call": "rebalance(5)",
+      "expect": {
+        "preview": "OK",
+        "status": 1,
+        "whoPaid": "PAYER"
+      },
+      "claim": "A installs its own mandate."
+    },
+    {
+      "id": "C_NO_MANDATE",
+      "agent": "C",
+      "call": "rebalance(5)",
+      "expect": {
+        "preview": "NO_MANDATE",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "claim": "C has no mandate: willPay returns false, C pays its own gas, Leash budget state untouched."
+    },
+    {
+      "id": "C_STEALS_A_MANDATE",
+      "agent": "C",
+      "call": "rebalance(5)",
+      "expect": {
+        "preview": "WRONG_AGENT",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "claim": "C replays A's signed mandate as its own payerData: declined because the mandate binds A."
+    },
+    {
+      "id": "A_OUT_OF_MANDATE",
+      "agent": "A",
+      "call": "sweepAll()",
+      "expect": {
+        "preview": "SELECTOR",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "claim": "A calls a selector its mandate does not allow: declined, A pays, budget unchanged."
+    },
+    {
+      "id": "A_ARG_BOUND",
+      "agent": "A",
+      "call": "rebalance(1001)",
+      "expect": {
+        "preview": "ARG_BOUND",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "claim": "A exceeds the signed bound on amount (1000): declined."
+    },
+    {
+      "id": "A_TARGET_REVERT",
+      "agent": "A",
+      "call": "rebalance(0)",
+      "expect": {
+        "preview": "OK",
+        "status": 0,
+        "whoPaid": "PAYER"
+      },
+      "claim": "Approved, then the target reverts: the reservation is still spent and the payer still pays (protocol rule)."
+    },
+    {
+      "id": "A_BEFORE_VETO",
+      "agent": "A",
+      "call": "rebalance(9)",
+      "expect": {
+        "preview": "OK",
+        "status": 1,
+        "whoPaid": "PAYER"
+      },
+      "claim": "Identical call approved before the guardian veto."
+    },
+    {
+      "id": "GUARDIAN_VETO",
+      "claim": "Guardian vetoes A; unspent budget returns to the principal."
+    },
+    {
+      "id": "A_AFTER_VETO",
+      "agent": "A",
+      "call": "rebalance(9)",
+      "expect": {
+        "preview": "REVOKED",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "claim": "The identical call is now declined: the kill switch works within one block."
+    }
+  ]
+}

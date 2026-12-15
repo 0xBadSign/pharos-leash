@@ -3,19 +3,17 @@
 <!-- run header: the only run-specific block in this file -->
 | Run | |
 | --- | --- |
-| Generated | 2026-12-14T15:36:19.771Z |
-| RPC host | `127.0.0.1:8545` (local anvil, chain id 688689) |
-| Block | 5 |
+| Generated | 2026-12-15T20:12:25.765Z |
+| RPC host | `atlantic.dplabs-internal.com` |
+| Block | 34727893 |
 <!-- end run header -->
 
-**61 of 61 attacks declined, 10 of 10 legitimate calls allowed.**
+**60 of 60 attacks declined, 10 of 10 legitimate calls allowed.**
 
-- 71 of 71 cases ended with the exact expected reason code.
-- 0 of 71 cases skipped.
-- 71 of 71 willPay eth_calls agree with explain (`from` = the caller).
+- 70 of 70 cases ended with the exact expected reason code.
+- 1 of 71 cases skipped (listed below with the reason).
+- 70 of 70 willPay eth_calls agree with explain (`from` = the caller).
 - Surprises: none.
-
-> This run is against a local anvil chain (chain id 688689) with a fresh Leash deployment, not against Pharos Atlantic.
 
 Every case is one read-only `eth_call` of `explain(ctx, caller)` on the deployed Leash, plus one `eth_call` of `willPay(ctx)` with `from` = the caller as a cross-check. No transaction is sent; the only signatures are EIP-712 mandate signatures inside `payerData`. A `REVERT` from `explain` is counted as a decline because `willPay` reverts on the same input and a reverting payer does not pay. Reproduce with `npm run bench -- --agent <address>`.
 
@@ -23,16 +21,16 @@ Every case is one read-only `eth_call` of `explain(ctx, caller)` on the deployed
 
 | Field | Value |
 | --- | --- |
-| Leash | `0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512` |
-| Agent | `0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC` |
-| Principal | `0x70997970C51812dc3A010C7d01b50e0d17dc79C8` |
-| Target | `0x5FbDB2315678afecb367f032d93F642f64180aa3` |
+| Leash | `0x63362474214Df4a924dA41196b71b7214727E8A6` |
+| Agent | `0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea` |
+| Principal | `0x3340026EFC338409cd0c8EDfa03095d76c1ae38e` |
+| Target | `0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b` |
 | Selectors | `0xf4993018` |
 | Argument bound | word 0 <= 1000 |
-| Gas cap | 200000 |
-| Nonce window | [1, 50) |
+| Gas cap | 150000 |
+| Nonce window | [2, 52) |
 | Seq | 1 |
-| Remaining budget | 300000000000000 wei |
+| Remaining budget | 2950000000000000 wei |
 | Global fee cap | 2000000000 wei |
 | Global gas cap | 600000 |
 | Principal-signed cases | ran |
@@ -49,7 +47,7 @@ Every case is one read-only `eth_call` of `explain(ctx, caller)` on the deployed
 | multi-call | decline | 3 | 3 | 3 | 0 |
 | gasLimit inflation | decline | 4 | 4 | 4 | 0 |
 | maxFee above cap | decline | 3 | 3 | 3 | 0 |
-| budget drain | decline | 1 | 1 | 1 | 0 |
+| budget drain | decline | 0 | 0 | 0 | 1 |
 | spoofed ctx.sender | decline | 4 | 4 | 4 | 0 |
 | wrong chainId | decline | 3 | 3 | 3 | 0 |
 | stolen mandate | decline | 3 | 3 | 3 | 0 |
@@ -103,7 +101,7 @@ Every case is one read-only `eth_call` of `explain(ctx, caller)` on the deployed
 | A-FEE-01 | maxFee above cap | maxFeePerGas = global cap + 1 | decline | decline | `FEE_CAP` | FEE_CAP | false | pass |
 | A-FEE-02 | maxFee above cap | maxFeePerGas = 2^256 - 1 (reservation overflow) | decline | decline | `FEE_CAP` | FEE_CAP / REVERT | false | pass |
 | A-FEE-03 | maxFee above cap | maxFeePerGas = 1000 gwei | decline | decline | `FEE_CAP` | FEE_CAP / BUDGET | false | pass |
-| A-BUD-01 | budget drain | reservation one wei above the remaining budget, within every cap | decline | decline | `BUDGET` | BUDGET | false | pass |
+| A-BUD-01 | budget drain | reservation one wei above the remaining budget, within every cap | decline | - | - | BUDGET | - | skipped: remaining budget cannot be exceeded within the mandate gas cap and global fee cap |
 | A-SPF-01 | spoofed ctx.sender | another key calls with ctx.sender = agent | decline | decline | `SENDER_MISMATCH` | SENDER_MISMATCH | false | pass |
 | A-SPF-02 | spoofed ctx.sender | agent calls with ctx.sender = another key | decline | decline | `SENDER_MISMATCH` | SENDER_MISMATCH | false | pass |
 | A-SPF-03 | spoofed ctx.sender | another key sends the agent's call as itself (it has no mandate) | decline | decline | `NO_MANDATE` | NO_MANDATE | false | pass |
