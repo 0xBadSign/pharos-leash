@@ -1,0 +1,130 @@
+{
+  "suite": "lifecycle",
+  "runId": "2026-12-15T21-58-38-818Z",
+  "leash": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+  "plan": {
+    "feeWei": "1000000000",
+    "baseFeeWei": "1000000000",
+    "payerCapWei": "1000000000",
+    "leashFeeCapWei": "1000000000",
+    "maxGasPerTx": "600000",
+    "mandateGasCap": "150000",
+    "installGasLimit": "450000",
+    "followUpGasLimit": "120000",
+    "nonceWindow": "3",
+    "budgetA": "570000000000000",
+    "budgetD": "450000000000000"
+  },
+  "snapshot": {
+    "A": {
+      "address": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+      "seq": "4294967297",
+      "active": false,
+      "remainingWei": "0",
+      "nonce": 10,
+      "balanceWei": "19789432000000000"
+    },
+    "principal": {
+      "address": "0x3340026EFC338409cd0c8EDfa03095d76c1ae38e",
+      "allowanceWei": "495310000000000000"
+    }
+  },
+  "predictions": [
+    {
+      "id": "L1_A_REPLAYS_OLD_MANDATE",
+      "agent": "A",
+      "call": "rebalance(5)",
+      "expect": {
+        "preview": "STALE_SEQ",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "claim": "After the veto, A replays its original seq-1 install payerData: declined as STALE_SEQ, A pays its own gas, Leash budget untouched.",
+      "optional": false
+    },
+    {
+      "id": "L2_A_PRESIGNED_RENEWAL",
+      "agent": "A",
+      "call": "rebalance(5)",
+      "expect": {
+        "preview": "STALE_SEQ",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "claim": "The principal signs a seq-2 renewal for A (valid before the veto); A installs it: STALE_SEQ, because the veto raised the floor by 2^32. A veto kills pre-signed renewals within 2^32 of the installed seq.",
+      "optional": false
+    },
+    {
+      "id": "L3_A_FORGED_MANDATE",
+      "agent": "A",
+      "call": "rebalance(5)",
+      "expect": {
+        "preview": "BAD_SIGNATURE",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "claim": "A mandate for A with seq above the floor that names the real principal but is signed by another key: declined as BAD_SIGNATURE.",
+      "optional": false
+    },
+    {
+      "id": "L4_A_REENABLED",
+      "agent": "A",
+      "call": "rebalance(5)",
+      "expect": {
+        "preview": "OK",
+        "status": 1,
+        "whoPaid": "PAYER"
+      },
+      "claim": "The principal reads the new floor and signs seq = floor + 1, budget = (install gasLimit + one follow-up gasLimit) x pinned fee, nonce window of 3. A installs it in a sponsored call: Leash pays, A balance unchanged.",
+      "optional": false
+    },
+    {
+      "id": "L5_A_SPENDS",
+      "agent": "A",
+      "call": "rebalance(6)",
+      "expect": {
+        "preview": "OK",
+        "status": 1,
+        "whoPaid": "PAYER"
+      },
+      "claim": "Follow-up with payerData 0x is paid from the re-enabled mandate; the budget reaches exactly 0.",
+      "optional": false
+    },
+    {
+      "id": "L6_A_BUDGET",
+      "agent": "A",
+      "call": "rebalance(7)",
+      "expect": {
+        "preview": "BUDGET",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "claim": "The next call (nonce still inside the window) is declined as BUDGET: A pays its own gas, the vault is untouched.",
+      "optional": false
+    },
+    {
+      "id": "L7_A_NONCE_WINDOW",
+      "agent": "A",
+      "call": "rebalance(7)",
+      "expect": {
+        "preview": "NONCE_WINDOW",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "claim": "The next nonce is past the signed window: declined as NONCE_WINDOW (sent only if L6 hit BUDGET and the cost is small).",
+      "optional": true
+    },
+    {
+      "id": "L8_D_BORN_GASLESS",
+      "agent": "D",
+      "call": "rebalance(5)",
+      "expect": {
+        "preview": "OK",
+        "status": 1,
+        "whoPaid": "PAYER"
+      },
+      "claim": "A brand-new key D with 0 PROS and nonce 0 installs its mandate in its first ever transaction: Leash pays, D balance is 0 before and after (skipped if the key is not provided or the RPC does not admit a 0-balance sender).",
+      "optional": true
+    }
+  ]
+}
