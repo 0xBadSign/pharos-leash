@@ -55,6 +55,8 @@ Predictions were written to [`evidence/predictions-2026-12-15T20-05-51-065Z.json
 | OPS-104 (over bound) | `rebalance(5000)` | ARG_BOUND | [`0x2547cf55…`](https://atlantic.pharosscan.xyz/tx/0x2547cf55eef97db4edf97ac8ad20d4d1364f8ef8a4ac9d8b364b58383e38c043) | 0 | agent |
 | OPS-105 | `rebalance(10)` | OK | [`0xbbc4b9c1…`](https://atlantic.pharosscan.xyz/tx/0xbbc4b9c185f4a58da92c168452d0ac308308e27cc4aa4101ae8a78bd9ad6c5e2) | 1 | Leash vault |
 
+Repeat run with the scope-locked agent (current code), same outcome: [`0x5851a2e1…`](https://atlantic.pharosscan.xyz/tx/0x5851a2e1bf1a1eeacbca2daba96e77334b10ab359ea9879ba780aadbba38c3c0), [`0x987a943d…`](https://atlantic.pharosscan.xyz/tx/0x987a943d3645590465f0734aa95a69177b0d865a683371166329d8851c207fe1), [`0x4decc28f…`](https://atlantic.pharosscan.xyz/tx/0x4decc28fbf0e275b10c957efe08dc9e3abc79d83342bef8406b2467372104614), [`0x366c3a4f…`](https://atlantic.pharosscan.xyz/tx/0x366c3a4f8281e71e25554ae6a56f3ce213583a5fc359abd690bd91ab78afe097), [`0x9f78bcf1…`](https://atlantic.pharosscan.xyz/tx/0x9f78bcf15ffd31ff39c94ced99e0e61caac2efb5f662c26613ddd22d6af1b779) (statuses 1, 1, 0, 0, 1). Transcript: [`evidence/llm-agent-2026-12-15T21-40-52-645Z.json`](evidence/llm-agent-2026-12-15T21-40-52-645Z.json).
+
 ## 4. Keyless re-checks
 
 | Command | Last result |

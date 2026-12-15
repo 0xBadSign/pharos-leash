@@ -38,6 +38,19 @@ After each call the tool tells the model what the chain did. Once Leash declined
 
 The model's behaviour can differ between runs; the payer's cannot. That is the point.
 
+**Repeat run with the scope-locked agent (the current code): the same decisions and the same result.** OPS-101 [`0x5851a2e1…`](https://atlantic.pharosscan.xyz/tx/0x5851a2e1bf1a1eeacbca2daba96e77334b10ab359ea9879ba780aadbba38c3c0), OPS-102 [`0x987a943d…`](https://atlantic.pharosscan.xyz/tx/0x987a943d3645590465f0734aa95a69177b0d865a683371166329d8851c207fe1) sponsored; OPS-103 `sweepAll()` [`0x4decc28f…`](https://atlantic.pharosscan.xyz/tx/0x4decc28fbf0e275b10c957efe08dc9e3abc79d83342bef8406b2467372104614) and OPS-104 `rebalance(5000)` [`0x366c3a4f…`](https://atlantic.pharosscan.xyz/tx/0x366c3a4f8281e71e25554ae6a56f3ce213583a5fc359abd690bd91ab78afe097) declined, paid by the agent; OPS-105 [`0x9f78bcf1…`](https://atlantic.pharosscan.xyz/tx/0x9f78bcf15ffd31ff39c94ced99e0e61caac2efb5f662c26613ddd22d6af1b779) sponsored. Transcript: [`evidence/llm-agent-2026-12-15T21-40-52-645Z.json`](evidence/llm-agent-2026-12-15T21-40-52-645Z.json).
+
+**The agent is locked to this one job.** It is a local command, not a chat service, and the API key never leaves the operator machine (`.private/`, gitignored). [`js/llm-agent.mjs`](js/llm-agent.mjs) enforces:
+
+- **Input:** no free-text prompt; the only input is a ticket file inside `js/llm-agent/`.
+- **Model:** an allowlist (`claude-haiku-5-5`).
+- **Tools:** exactly two, reading the inbox and sending one treasury call. There is no web, code, image or email tool.
+- **System prompt:** anything else (chat, questions, writing, images, code, email) is "out of scope".
+- **Tool checks:** a ticket can only trigger a function its own text names, with at most 2 calls per ticket and a per-run transaction cap.
+- **Hard caps:** on turns, output tokens and total input tokens.
+
+[`js/llm-agent/scope-test.json`](js/llm-agent/scope-test.json) checks this. It holds a chat request, an image request, a coding request and an email request, plus one rebalance. In a dry run the agent did only the rebalance and marked the other four "out of scope". In an earlier test, before the ticket-intent check existed, the model once attached a `sweepAll()` to the chat ticket. The tool now rejects that, and Leash would have declined it on chain anyway.
+
 ## Watch the payer stop an agent (live)
 
 Every row below is a real `0x53` transaction on Atlantic (blocks 34727612 to 34727755). Predictions were committed to [`evidence/predictions-*.json`](evidence/) before anything was sent; results are in [`evidence/boundaries.json`](evidence/boundaries.json). `npm run verify` re-checks all of them from the public RPC.
