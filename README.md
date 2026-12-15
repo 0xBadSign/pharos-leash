@@ -15,7 +15,7 @@
 
 Track 1 (custom `willPay` policy contract), Build Gasless on Pharos, Atlantic testnet (chain `688689`). License: Apache-2.0.
 
-> **Status:** <!-- TODO after deploy --> testnet only. Leash address `TBD`, verified on pharosscan `TBD`, vault funding `TBD`.
+> **Status:** testnet only. Leash [`0x63362474214Df4a924dA41196b71b7214727E8A6`](https://atlantic.pharosscan.xyz/address/0x63362474214Df4a924dA41196b71b7214727E8A6) and TreasuryOps [`0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b`](https://atlantic.pharosscan.xyz/address/0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b) are deployed on Atlantic with source verified. Vault funding: requested (Track 1).
 
 ## Watch the payer stop an agent (live)
 

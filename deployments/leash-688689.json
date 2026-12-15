@@ -1,0 +1,13 @@
+{
+  "chainId": 688689,
+  "registry": "0x6971878D08a820dCd2ac83a879752788aDE4F6C5",
+  "operator": "0x737C4e2fBEB9232E786bBc1c76c9F4A28fCb0ED8",
+  "leash": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+  "treasuryOps": "0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b",
+  "leashDeployTx": "0x6958d1c01844f31ffddbe9623cc5d5f7f589cec0bf8f00d5a5c2333cb6da2ce6",
+  "leashDeployBlock": 34694159,
+  "treasuryOpsDeployTx": "0x96c1442fa77477dbe3bca049acae623de578e720267b6f8a2cc0ad52427ce060",
+  "treasuryOpsDeployBlock": 34694155,
+  "maxFeePerGasCap": "2000000000",
+  "maxGasPerTx": "600000"
+}

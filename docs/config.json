@@ -2,14 +2,26 @@
   "network": "Pharos Atlantic testnet",
   "rpc": "https://atlantic.dplabs-internal.com",
   "chainId": 688689,
-  "leash": "",
-  "treasuryOps": "",
+  "leash": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+  "treasuryOps": "0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b",
   "registry": "0x6971878d08a820dcd2ac83a879752788ade4f6c5",
   "explorer": "https://atlantic.pharosscan.xyz",
   "knownAgents": [
-    { "label": "A", "name": "active mandate, rebalance only", "address": "" },
-    { "label": "B", "name": "vetoed by its guardian", "address": "" },
-    { "label": "C", "name": "no mandate installed", "address": "" }
+    {
+      "label": "A",
+      "name": "active mandate, rebalance only",
+      "address": "0xB40f7854FcE8324706E55A462823da8F8C367B75"
+    },
+    {
+      "label": "B",
+      "name": "vetoed by its guardian",
+      "address": "0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea"
+    },
+    {
+      "label": "C",
+      "name": "no mandate installed",
+      "address": "0x5A58a12e02b73262a075D0F4bFD282E2510cefdd"
+    }
   ],
   "samplePayerData": ""
 }
