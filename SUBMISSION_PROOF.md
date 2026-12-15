@@ -61,7 +61,7 @@ Repeat run with the scope-locked agent (current code), same outcome: [`0x5851a2e
 
 | Command | Last result |
 | --- | --- |
-| `node js/judge-check.mjs` | 37 of 37 checks match the chain; 33 of 33 attacks declined |
+| `node js/judge-check.mjs` | 48 of 48 checks match the chain; 41 of 41 attacks declined |
 | `npm run verify` | 11 verified, 0 mismatched |
 | `npm run bench -- --agent 0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea` | 60 of 60 attacks declined, 10 of 10 legitimate calls allowed, 70 of 70 exact reasons (1 case skipped) |
 | `forge test` | 38 tests pass, including 3 fuzz tests |

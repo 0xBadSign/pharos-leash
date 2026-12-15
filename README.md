@@ -15,7 +15,7 @@
 
 Track 1 (custom `willPay` policy contract), Build Gasless on Pharos, Atlantic testnet (chain `688689`). License: Apache-2.0.
 
-> **Status:** testnet only. Leash [`0x63362474214Df4a924dA41196b71b7214727E8A6`](https://atlantic.pharosscan.xyz/address/0x63362474214Df4a924dA41196b71b7214727E8A6) and TreasuryOps [`0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b`](https://atlantic.pharosscan.xyz/address/0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b) are deployed on Atlantic with source verified. The Track 1 vault holds 45 PROS locked by the organisers in the SponsorRegistry ([lock tx](https://atlantic.pharosscan.xyz/tx/0x26c9c319e70be57fa0b12fedacab1175b95266659dff444f61e0c605e4b1a65b)), gas-price cap 1 gwei.
+> **Status:** testnet only. Leash [`0x63362474214Df4a924dA41196b71b7214727E8A6`](https://atlantic.pharosscan.xyz/address/0x63362474214Df4a924dA41196b71b7214727E8A6) and TreasuryOps [`0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b`](https://atlantic.pharosscan.xyz/address/0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b) are deployed on Atlantic with source verified. The Track 1 vault holds 45 PROS locked by the organisers in the SponsorRegistry ([lock tx](https://atlantic.pharosscan.xyz/tx/0x26c9c319e70be57fa0b12fedacab1175b95266659dff444f61e0c605e4b1a65b)), gas-price cap 1 gwei; Leash's own fee cap was lowered to match it (`setConfig`, [tx](https://atlantic.pharosscan.xyz/tx/0x3be2e0533000a5b85f95b70030a3319169040444b274c623905eb40a5bba2c3d)).
 
 ## A real AI agent gets prompt-injected, and the payer holds (live)
 
@@ -86,7 +86,7 @@ This is the polite agent: it asks first. The LLM run above is the impolite one: 
 
 ## Judges, start here (no wallet, no keys)
 
-1. **One command, no keys:** `npm ci && node js/judge-check.mjs`. It reads the live contract and runs labelled attacks through `explain` and `willPay` with `eth_call`, comparing each answer with an independent JavaScript model of the policy. Last run: **37 of 37 checks match the chain, 33 of 33 attacks declined.**
+1. **One command, no keys:** `npm ci && node js/judge-check.mjs`. It reads the live contract and runs labelled attacks through `explain` and `willPay` with `eth_call`, comparing each answer with an independent JavaScript model of the policy. Last run: **48 of 48 checks match the chain, 41 of 41 attacks declined.**
 2. **Re-check every transaction:** `npm run verify`. It recomputes each boundary transaction from the public RPC: status, sender balance before and after, the agent's budget before and after, the vault delta and the decoded Leash events. Last run: **11 verified, 0 mismatched.**
 3. **Try to fool the agent:** open `docs/index.html` (or the live page: https://0xbadsign.github.io/pharos-leash/). Type any call an agent might send. The page asks the live contract through the read-only `explain` and shows whether Leash would pay, and why. Nothing is signed or sent.
 4. **Attack benchmark:** `npm run bench -- --agent 0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea` asks the live contract about 71 labelled cases (read-only). Last live run: **60 of 60 attacks declined, 10 of 10 legitimate calls allowed, 70 of 70 with the exact expected reason** (1 case skipped because it cannot be built within the caps). Results: [`js/bench/results.md`](js/bench/results.md).

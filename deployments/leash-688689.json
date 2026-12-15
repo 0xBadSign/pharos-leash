@@ -8,6 +8,6 @@
   "leashDeployBlock": 34694159,
   "treasuryOpsDeployTx": "0x96c1442fa77477dbe3bca049acae623de578e720267b6f8a2cc0ad52427ce060",
   "treasuryOpsDeployBlock": 34694155,
-  "maxFeePerGasCap": "2000000000",
+  "maxFeePerGasCap": "1000000000",
   "maxGasPerTx": "600000"
 }

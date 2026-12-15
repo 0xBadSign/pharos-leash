@@ -3,9 +3,9 @@
 <!-- run header: the only run-specific block in this file -->
 | Run | |
 | --- | --- |
-| Generated | 2026-12-15T20:12:25.765Z |
+| Generated | 2026-12-15T21:45:58.478Z |
 | RPC host | `atlantic.dplabs-internal.com` |
-| Block | 34727893 |
+| Block | 34733041 |
 <!-- end run header -->
 
 **60 of 60 attacks declined, 10 of 10 legitimate calls allowed.**
@@ -30,8 +30,8 @@ Every case is one read-only `eth_call` of `explain(ctx, caller)` on the deployed
 | Gas cap | 150000 |
 | Nonce window | [2, 52) |
 | Seq | 1 |
-| Remaining budget | 2950000000000000 wei |
-| Global fee cap | 2000000000 wei |
+| Remaining budget | 2230000000000000 wei |
+| Global fee cap | 1000000000 wei |
 | Global gas cap | 600000 |
 | Principal-signed cases | ran |
 

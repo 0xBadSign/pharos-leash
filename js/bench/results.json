@@ -17,13 +17,13 @@
     "nonceUntil": "52",
     "seq": "1",
     "active": true,
-    "remainingWei": "2950000000000000"
+    "remainingWei": "2230000000000000"
   },
   "config": {
     "paused": false,
-    "maxFeePerGasCap": "2000000000",
+    "maxFeePerGasCap": "1000000000",
     "maxGasPerTx": "600000",
-    "agentNonce": 8
+    "agentNonce": 18
   },
   "principalSignedCases": "ran",
   "notes": [],
@@ -305,7 +305,7 @@
       ],
       "decision": "allow",
       "reason": "OK",
-      "reservedWei": "240000000000000",
+      "reservedWei": "120000000000000",
       "installsMandate": false,
       "willPay": "true",
       "willPayAgrees": true,
