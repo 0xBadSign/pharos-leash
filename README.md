@@ -36,7 +36,7 @@ Track 1 (custom `willPay` policy contract), Build Gasless on Pharos, Atlantic te
 ## Judges, start here (no wallet, no keys)
 
 1. **Re-check every on-chain claim:** `npm ci && npm run verify`. It recomputes each transaction's outcome from the public RPC: status, sender balance before and after, the agent's budget before and after, the vault delta and the decoded Leash events. It prints `N of N checks match the chain`.
-2. **Try to fool the agent:** open `docs/index.html` (or the GitHub Pages site, `TBD`). Type any call an agent might send. The page asks the live contract through the read-only `explain` and shows whether Leash would pay, and why. Nothing is signed or sent.
+2. **Try to fool the agent:** open `docs/index.html` (or the live page: https://0xbadsign.github.io/pharos-leash/). Type any call an agent might send. The page asks the live contract through the read-only `explain` and shows whether Leash would pay, and why. Nothing is signed or sent.
 3. **Attack benchmark:** `npm run bench` asks the live contract about a labelled set of attacks and legitimate calls (read-only) and reports the counts. Results are in [`js/bench/results.md`](js/bench/results.md).
 4. **Unit tests:** `forge test`, 38 tests including fuzzing. Listed below.
 
