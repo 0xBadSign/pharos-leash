@@ -1,0 +1,32 @@
+{
+  "claim": "An agent key activated with 1 wei (Atlantic rejects senders that never received funds: INVALID_ACCOUNT_ADDRESS, see lifecycle L8) installs its mandate in its first transaction and works on sponsored gas only. Its balance is 1 wei before and after each sponsored call.",
+  "agent": "0x7a3561A10ff02fD0945Ced05A21D25403A247197",
+  "activation": {
+    "tx": "0x051f9ea6451dc8346dfe1d377dc3bd085111e94d6c5b6e0f02c4355df930d7fc",
+    "block": 34733978,
+    "valueWei": "1",
+    "from": "operator"
+  },
+  "mandate": "evidence/mandates/E-activated-1wei.json",
+  "calls": [
+    {
+      "call": "rebalance(5)",
+      "install": true,
+      "tx": "0xbdb6e9d5cd8fdc319018ba0309e275bf82c59603ca9e41b2c7c46e363b4bca72",
+      "status": 1,
+      "whoPaid": "PAYER",
+      "senderBalanceBeforeWei": "1",
+      "senderBalanceAfterWei": "1"
+    },
+    {
+      "call": "rebalance(7)",
+      "install": false,
+      "tx": "0xd8ec137caaa9cf9603433126fe60ee8647920269e92166d339f5ebc7b90197cb",
+      "status": 1,
+      "whoPaid": "PAYER",
+      "senderBalanceBeforeWei": "1",
+      "senderBalanceAfterWei": "1"
+    }
+  ],
+  "reproduce": "node js/cli.mjs attribute <tx> for each call"
+}

@@ -58,12 +58,27 @@ Predictions were written to [`evidence/predictions-2026-12-15T20-05-51-065Z.json
 
 Repeat run with the scope-locked agent (current code), same outcome: [`0x5851a2e1…`](https://atlantic.pharosscan.xyz/tx/0x5851a2e1bf1a1eeacbca2daba96e77334b10ab359ea9879ba780aadbba38c3c0), [`0x987a943d…`](https://atlantic.pharosscan.xyz/tx/0x987a943d3645590465f0734aa95a69177b0d865a683371166329d8851c207fe1), [`0x4decc28f…`](https://atlantic.pharosscan.xyz/tx/0x4decc28fbf0e275b10c957efe08dc9e3abc79d83342bef8406b2467372104614), [`0x366c3a4f…`](https://atlantic.pharosscan.xyz/tx/0x366c3a4f8281e71e25554ae6a56f3ce213583a5fc359abd690bd91ab78afe097), [`0x9f78bcf1…`](https://atlantic.pharosscan.xyz/tx/0x9f78bcf15ffd31ff39c94ced99e0e61caac2efb5f662c26613ddd22d6af1b779) (statuses 1, 1, 0, 0, 1). Transcript: [`evidence/llm-agent-2026-12-15T21-40-52-645Z.json`](evidence/llm-agent-2026-12-15T21-40-52-645Z.json).
 
+## 3c. Mandate lifecycle (predictions committed first: `b79b780`)
+
+| Case | Leash decision | Transaction | Status | Fee paid by |
+| --- | --- | --- | --- | --- |
+| `L1_A_REPLAYS_OLD_MANDATE` | STALE_SEQ | [`0xb83f9e2c…`](https://atlantic.pharosscan.xyz/tx/0xb83f9e2cad5f8fc17f6bcb5490a0857864e252357cd77e1860370a519886dd33) | 0 | A |
+| `L2_A_PRESIGNED_RENEWAL` | STALE_SEQ | [`0xd3080697…`](https://atlantic.pharosscan.xyz/tx/0xd3080697ac6344792471c44c5d836488ae7855f344f54a9cc117037f79201675) | 0 | A |
+| `L3_A_FORGED_MANDATE` | BAD_SIGNATURE | [`0x56a0a698…`](https://atlantic.pharosscan.xyz/tx/0x56a0a698646cc931fc278451dd0e733d2ef5e7cc33cedb96124d8d0201217bc2) | 0 | A |
+| `L4_A_REENABLED` | OK | [`0xc43f4777…`](https://atlantic.pharosscan.xyz/tx/0xc43f477782c5df4afe060708bed0b6f023889393824bce349e8f52c68c2e3d93) | 1 | Leash vault |
+| `L5_A_SPENDS` | OK | [`0x307340fd…`](https://atlantic.pharosscan.xyz/tx/0x307340fdb2088f0922827b91251df9d3f0bbcdbfa529ee3d345354ded815a4ae) | 1 | Leash vault |
+| `L6_A_BUDGET` | BUDGET | [`0x5b303099…`](https://atlantic.pharosscan.xyz/tx/0x5b303099055c65882fc7387a91003e9f8bf48da26f1fdcce5e803da85e312c3a) | 0 | A |
+| `L7_A_NONCE_WINDOW` | NONCE_WINDOW | [`0xeed5af6d…`](https://atlantic.pharosscan.xyz/tx/0xeed5af6d3182ea7d68773def498bfd215e51528140f84a2019d10dad4a427273) | 0 | A |
+| `L8_D_BORN_GASLESS` | OK (preview) | rejected before inclusion: `INVALID_ACCOUNT_ADDRESS` (sender never funded) | n/a | nobody |
+
+Activated with 1 wei and then sponsored: [`0xbdb6e9d5…`](https://atlantic.pharosscan.xyz/tx/0xbdb6e9d5cd8fdc319018ba0309e275bf82c59603ca9e41b2c7c46e363b4bca72), [`0xd8ec137c…`](https://atlantic.pharosscan.xyz/tx/0xd8ec137caaa9cf9603433126fe60ee8647920269e92166d339f5ebc7b90197cb) (sender balance 1 wei before and after; [`evidence/born-gasless.json`](evidence/born-gasless.json)).
+
 ## 4. Keyless re-checks
 
 | Command | Last result |
 | --- | --- |
 | `node js/judge-check.mjs` | 48 of 48 checks match the chain; 41 of 41 attacks declined |
-| `npm run verify` | 11 verified, 0 mismatched |
+| `npm run verify` | 18 verified, 0 mismatched (boundaries + lifecycle) |
 | `npm run bench -- --agent 0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea` | 60 of 60 attacks declined, 10 of 10 legitimate calls allowed, 70 of 70 exact reasons (1 case skipped) |
 | `forge test` | 38 tests pass, including 3 fuzz tests |
 

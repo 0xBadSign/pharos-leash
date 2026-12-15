@@ -101,10 +101,26 @@ This is the polite agent: it asks first. The LLM run above is the impolite one: 
 
 **The agent's judgement is not the security boundary. The payer's policy and the guardian are.**
 
+## The mandate lifecycle (live)
+
+The second run covers what a quota sponsor cannot show: veto finality, forged renewals, re-enabling, budget exhaustion and expiry. The predictions were committed and pushed **before** broadcasting ([`evidence/predictions-lifecycle-2026-12-15T21-58-38-818Z.json`](evidence/predictions-lifecycle-2026-12-15T21-58-38-818Z.json), commit `b79b780`); results: [`evidence/lifecycle.json`](evidence/lifecycle.json). `npm run verify` re-checks them: **18 verified, 0 mismatched** together with the boundary run.
+
+| What happened | Leash decided | Transaction | Status | Gas paid by |
+| --- | --- | --- | --- | --- |
+| A replays its original seq-1 mandate after the veto | STALE_SEQ | [`0xb83f9e2c…`](https://atlantic.pharosscan.xyz/tx/0xb83f9e2cad5f8fc17f6bcb5490a0857864e252357cd77e1860370a519886dd33) | 0 | A |
+| A installs a renewal (seq 2) signed before the veto | STALE_SEQ: the veto killed it | [`0xd3080697…`](https://atlantic.pharosscan.xyz/tx/0xd3080697ac6344792471c44c5d836488ae7855f344f54a9cc117037f79201675) | 0 | A |
+| A installs a mandate naming the principal but signed by another key | BAD_SIGNATURE | [`0x56a0a698…`](https://atlantic.pharosscan.xyz/tx/0x56a0a698646cc931fc278451dd0e733d2ef5e7cc33cedb96124d8d0201217bc2) | 0 | A |
+| The principal re-enables A: fresh mandate above the veto floor, budget for 2 calls, 3-nonce window | OK (installed) | [`0xc43f4777…`](https://atlantic.pharosscan.xyz/tx/0xc43f477782c5df4afe060708bed0b6f023889393824bce349e8f52c68c2e3d93) | 1 | Leash vault |
+| A spends the rest of that budget | OK | [`0x307340fd…`](https://atlantic.pharosscan.xyz/tx/0x307340fdb2088f0922827b91251df9d3f0bbcdbfa529ee3d345354ded815a4ae) | 1 | Leash vault |
+| A calls again with the budget at 0 | BUDGET | [`0x5b303099…`](https://atlantic.pharosscan.xyz/tx/0x5b303099055c65882fc7387a91003e9f8bf48da26f1fdcce5e803da85e312c3a) | 0 | A |
+| A calls with the first nonce past its window | NONCE_WINDOW | [`0xeed5af6d…`](https://atlantic.pharosscan.xyz/tx/0xeed5af6d3182ea7d68773def498bfd215e51528140f84a2019d10dad4a427273) | 0 | A |
+
+**An agent that holds 1 wei and works.** Atlantic rejects a transaction whose sender has never received funds (`INVALID_ACCOUNT_ADDRESS`), so a brand-new key cannot send even a sponsored `0x53` (lifecycle case L8, recorded as rejected before inclusion). One wei of activation is enough. A fresh key activated with 1 wei ([tx](https://atlantic.pharosscan.xyz/tx/0x051f9ea6451dc8346dfe1d377dc3bd085111e94d6c5b6e0f02c4355df930d7fc)) installed its mandate in its first call [`0xbdb6e9d5…`](https://atlantic.pharosscan.xyz/tx/0xbdb6e9d5cd8fdc319018ba0309e275bf82c59603ca9e41b2c7c46e363b4bca72) and called again [`0xd8ec137c…`](https://atlantic.pharosscan.xyz/tx/0xd8ec137caaa9cf9603433126fe60ee8647920269e92166d339f5ebc7b90197cb). Both were sponsored by Leash, and its balance was 1 wei before and after each ([`evidence/born-gasless.json`](evidence/born-gasless.json)).
+
 ## Judges, start here (no wallet, no keys)
 
 1. **One command, no keys:** `npm ci && node js/judge-check.mjs`. It reads the live contract and runs labelled attacks through `explain` and `willPay` with `eth_call`, comparing each answer with an independent JavaScript model of the policy. Last run: **48 of 48 checks match the chain, 41 of 41 attacks declined.**
-2. **Re-check every transaction:** `npm run verify`. It recomputes each boundary transaction from the public RPC: status, sender balance before and after, the agent's budget before and after, the vault delta and the decoded Leash events. Last run: **11 verified, 0 mismatched.**
+2. **Re-check every transaction:** `npm run verify`. It recomputes each boundary transaction from the public RPC: status, sender balance before and after, the agent's budget before and after, the vault delta and the decoded Leash events. Last run: **18 verified, 0 mismatched** (boundaries + lifecycle).
 3. **Try to fool the agent:** open `docs/index.html` (or the live page: https://0xbadsign.github.io/pharos-leash/). Type any call an agent might send. The page asks the live contract through the read-only `explain` and shows whether Leash would pay, and why. Nothing is signed or sent.
 4. **Attack benchmark:** `npm run bench -- --agent 0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea` asks the live contract about 71 labelled cases (read-only). Last live run: **60 of 60 attacks declined, 10 of 10 legitimate calls allowed, 70 of 70 with the exact expected reason** (1 case skipped because it cannot be built within the caps). Results: [`js/bench/results.md`](js/bench/results.md).
 5. **Unit tests:** `forge test`, 38 tests including fuzzing. Listed below.

@@ -1,0 +1,467 @@
+{
+  "suite": "lifecycle",
+  "runId": "2026-12-15T21-58-38-818Z",
+  "predictions": {
+    "file": "evidence/predictions-lifecycle-2026-12-15T21-58-38-818Z.json",
+    "commit": "b79b7804aafb2b6e9e7332c05adda0c6c05affb2"
+  },
+  "leash": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+  "treasuryOps": "0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b",
+  "registry": "0x6971878d08a820dcd2ac83a879752788ade4f6c5",
+  "plan": {
+    "feeWei": "1000000000",
+    "baseFeeWei": "1000000000",
+    "payerCapWei": "1000000000",
+    "leashFeeCapWei": "1000000000",
+    "maxGasPerTx": "600000",
+    "mandateGasCap": "150000",
+    "installGasLimit": "450000",
+    "followUpGasLimit": "120000",
+    "nonceWindow": "3",
+    "budgetA": "570000000000000",
+    "budgetD": "450000000000000"
+  },
+  "snapshot": {
+    "A": {
+      "address": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+      "seq": "4294967297",
+      "active": false,
+      "remainingWei": "0",
+      "nonce": 10,
+      "balanceWei": "19789432000000000"
+    },
+    "principal": {
+      "address": "0x3340026EFC338409cd0c8EDfa03095d76c1ae38e",
+      "allowanceWei": "495310000000000000"
+    }
+  },
+  "results": [
+    {
+      "id": "L1_A_REPLAYS_OLD_MANDATE",
+      "claim": "After the veto, A replays its original seq-1 install payerData: declined as STALE_SEQ, A pays its own gas, Leash budget untouched.",
+      "expect": {
+        "preview": "STALE_SEQ",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "mandateSeq": "1",
+      "mandateDigest": "0x0d7f66369d2944aa088b614a1bc1b1dd347f14321e919858b1be67e8e7aa6e69",
+      "label": "L1_A_REPLAYS_OLD_MANDATE",
+      "agent": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+      "nonce": 10,
+      "gasLimit": "450000",
+      "maxFeePerGas": "1000000000",
+      "preview": {
+        "ok": false,
+        "reason": "STALE_SEQ",
+        "reservedWei": "0",
+        "installsMandate": false
+      },
+      "outcome": "INCLUDED",
+      "hash": "0xb83f9e2cad5f8fc17f6bcb5490a0857864e252357cd77e1860370a519886dd33",
+      "status": 0,
+      "block": 34733827,
+      "attribution": {
+        "hash": "0xb83f9e2cad5f8fc17f6bcb5490a0857864e252357cd77e1860370a519886dd33",
+        "block": 34733827,
+        "status": 0,
+        "sender": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+        "payer": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+        "type": "0x53",
+        "nonce": 10,
+        "gasLimit": "450000",
+        "gasUsed": "41555",
+        "effectiveGasPriceWei": "1000000000",
+        "feeWei": "41555000000000",
+        "senderBalanceBefore": "19789432000000000",
+        "senderBalanceAfter": "19747877000000000",
+        "senderDeltaWei": "-41555000000000",
+        "vaultBefore": "44998586102000000000",
+        "vaultAfter": "44998586102000000000",
+        "vaultDeltaWei": "0",
+        "budgetBefore": "0",
+        "budgetAfter": "0",
+        "mandateActiveAfter": false,
+        "events": [],
+        "whoPaid": "SENDER",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0xb83f9e2cad5f8fc17f6bcb5490a0857864e252357cd77e1860370a519886dd33"
+      },
+      "pass": true
+    },
+    {
+      "id": "L2_A_PRESIGNED_RENEWAL",
+      "claim": "The principal signs a seq-2 renewal for A (valid before the veto); A installs it: STALE_SEQ, because the veto raised the floor by 2^32. A veto kills pre-signed renewals within 2^32 of the installed seq.",
+      "expect": {
+        "preview": "STALE_SEQ",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "mandateSeq": "2",
+      "mandateDigest": "0xebcdb28be18d2f0d0417c11e02f0794450ee81e8ca8175208a2a4e57603261c9",
+      "label": "L2_A_PRESIGNED_RENEWAL",
+      "agent": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+      "nonce": 11,
+      "gasLimit": "450000",
+      "maxFeePerGas": "1000000000",
+      "preview": {
+        "ok": false,
+        "reason": "STALE_SEQ",
+        "reservedWei": "0",
+        "installsMandate": false
+      },
+      "outcome": "INCLUDED",
+      "hash": "0xd3080697ac6344792471c44c5d836488ae7855f344f54a9cc117037f79201675",
+      "status": 0,
+      "block": 34733847,
+      "attribution": {
+        "hash": "0xd3080697ac6344792471c44c5d836488ae7855f344f54a9cc117037f79201675",
+        "block": 34733847,
+        "status": 0,
+        "sender": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+        "payer": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+        "type": "0x53",
+        "nonce": 11,
+        "gasLimit": "450000",
+        "gasUsed": "41567",
+        "effectiveGasPriceWei": "1000000000",
+        "feeWei": "41567000000000",
+        "senderBalanceBefore": "19747877000000000",
+        "senderBalanceAfter": "19706310000000000",
+        "senderDeltaWei": "-41567000000000",
+        "vaultBefore": "44998586102000000000",
+        "vaultAfter": "44998586102000000000",
+        "vaultDeltaWei": "0",
+        "budgetBefore": "0",
+        "budgetAfter": "0",
+        "mandateActiveAfter": false,
+        "events": [],
+        "whoPaid": "SENDER",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0xd3080697ac6344792471c44c5d836488ae7855f344f54a9cc117037f79201675"
+      },
+      "pass": true
+    },
+    {
+      "id": "L3_A_FORGED_MANDATE",
+      "claim": "A mandate for A with seq above the floor that names the real principal but is signed by another key: declined as BAD_SIGNATURE.",
+      "expect": {
+        "preview": "BAD_SIGNATURE",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "mandateSeq": "4294967298",
+      "mandateDigest": "0xf861234ada8cfd42172b9c8505a4ff2ad0e5dc986b00bf668af3fff01e35904e",
+      "signedBy": "0x7e32fda26eB0dd82f666e0436B6e72f1A3B75F92",
+      "label": "L3_A_FORGED_MANDATE",
+      "agent": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+      "nonce": 12,
+      "gasLimit": "450000",
+      "maxFeePerGas": "1000000000",
+      "preview": {
+        "ok": false,
+        "reason": "BAD_SIGNATURE",
+        "reservedWei": "0",
+        "installsMandate": false
+      },
+      "outcome": "INCLUDED",
+      "hash": "0x56a0a698646cc931fc278451dd0e733d2ef5e7cc33cedb96124d8d0201217bc2",
+      "status": 0,
+      "block": 34733862,
+      "attribution": {
+        "hash": "0x56a0a698646cc931fc278451dd0e733d2ef5e7cc33cedb96124d8d0201217bc2",
+        "block": 34733862,
+        "status": 0,
+        "sender": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+        "payer": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+        "type": "0x53",
+        "nonce": 12,
+        "gasLimit": "450000",
+        "gasUsed": "48834",
+        "effectiveGasPriceWei": "1000000000",
+        "feeWei": "48834000000000",
+        "senderBalanceBefore": "19706310000000000",
+        "senderBalanceAfter": "19657476000000000",
+        "senderDeltaWei": "-48834000000000",
+        "vaultBefore": "44998586102000000000",
+        "vaultAfter": "44998586102000000000",
+        "vaultDeltaWei": "0",
+        "budgetBefore": "0",
+        "budgetAfter": "0",
+        "mandateActiveAfter": false,
+        "events": [],
+        "whoPaid": "SENDER",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0x56a0a698646cc931fc278451dd0e733d2ef5e7cc33cedb96124d8d0201217bc2"
+      },
+      "pass": true
+    },
+    {
+      "id": "L4_A_REENABLED",
+      "claim": "The principal reads the new floor and signs seq = floor + 1, budget = (install gasLimit + one follow-up gasLimit) x pinned fee, nonce window of 3. A installs it in a sponsored call: Leash pays, A balance unchanged.",
+      "expect": {
+        "preview": "OK",
+        "status": 1,
+        "whoPaid": "PAYER"
+      },
+      "mandateSeq": "4294967298",
+      "mandateDigest": "0x05d84dd8d2d41a4df2e6ec55ed36a18f91a0f33b8cfd03ed2cc61a2d4c35b33a",
+      "budgetWei": "570000000000000",
+      "nonceWindow": [
+        "13",
+        "16"
+      ],
+      "label": "L4_A_REENABLED",
+      "agent": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+      "nonce": 13,
+      "gasLimit": "450000",
+      "maxFeePerGas": "1000000000",
+      "preview": {
+        "ok": true,
+        "reason": "OK",
+        "reservedWei": "450000000000000",
+        "installsMandate": true
+      },
+      "outcome": "INCLUDED",
+      "hash": "0xc43f477782c5df4afe060708bed0b6f023889393824bce349e8f52c68c2e3d93",
+      "status": 1,
+      "block": 34733873,
+      "attribution": {
+        "hash": "0xc43f477782c5df4afe060708bed0b6f023889393824bce349e8f52c68c2e3d93",
+        "block": 34733873,
+        "status": 1,
+        "sender": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+        "payer": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+        "type": "0x53",
+        "nonce": 13,
+        "gasLimit": "450000",
+        "gasUsed": "108147",
+        "effectiveGasPriceWei": "1000000000",
+        "feeWei": "108147000000000",
+        "senderBalanceBefore": "19657476000000000",
+        "senderBalanceAfter": "19657476000000000",
+        "senderDeltaWei": "0",
+        "vaultBefore": "44998586102000000000",
+        "vaultAfter": "44998477955000000000",
+        "vaultDeltaWei": "-108147000000000",
+        "budgetBefore": "0",
+        "budgetAfter": "120000000000000",
+        "mandateActiveAfter": true,
+        "events": [
+          {
+            "name": "MandateInstalled",
+            "args": {
+              "agent": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+              "principal": "0x3340026EFC338409cd0c8EDfa03095d76c1ae38e",
+              "seq": "4294967298",
+              "digest": "0x05d84dd8d2d41a4df2e6ec55ed36a18f91a0f33b8cfd03ed2cc61a2d4c35b33a",
+              "budgetWei": "570000000000000"
+            }
+          },
+          {
+            "name": "Sponsored",
+            "args": {
+              "agent": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+              "principal": "0x3340026EFC338409cd0c8EDfa03095d76c1ae38e",
+              "nonce": "13",
+              "selector": "0xf4993018",
+              "reservedWei": "450000000000000",
+              "remainingWei": "120000000000000"
+            }
+          }
+        ],
+        "whoPaid": "PAYER",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0xc43f477782c5df4afe060708bed0b6f023889393824bce349e8f52c68c2e3d93"
+      },
+      "pass": true
+    },
+    {
+      "id": "L5_A_SPENDS",
+      "claim": "Follow-up with payerData 0x is paid from the re-enabled mandate; the budget reaches exactly 0.",
+      "expect": {
+        "preview": "OK",
+        "status": 1,
+        "whoPaid": "PAYER"
+      },
+      "label": "L5_A_SPENDS",
+      "agent": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+      "nonce": 14,
+      "gasLimit": "120000",
+      "maxFeePerGas": "1000000000",
+      "preview": {
+        "ok": true,
+        "reason": "OK",
+        "reservedWei": "120000000000000",
+        "installsMandate": false
+      },
+      "outcome": "INCLUDED",
+      "hash": "0x307340fdb2088f0922827b91251df9d3f0bbcdbfa529ee3d345354ded815a4ae",
+      "status": 1,
+      "block": 34733884,
+      "attribution": {
+        "hash": "0x307340fdb2088f0922827b91251df9d3f0bbcdbfa529ee3d345354ded815a4ae",
+        "block": 34733884,
+        "status": 1,
+        "sender": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+        "payer": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+        "type": "0x53",
+        "nonce": 14,
+        "gasLimit": "120000",
+        "gasUsed": "71153",
+        "effectiveGasPriceWei": "1000000000",
+        "feeWei": "71153000000000",
+        "senderBalanceBefore": "19657476000000000",
+        "senderBalanceAfter": "19657476000000000",
+        "senderDeltaWei": "0",
+        "vaultBefore": "44998477955000000000",
+        "vaultAfter": "44998406802000000000",
+        "vaultDeltaWei": "-71153000000000",
+        "budgetBefore": "120000000000000",
+        "budgetAfter": "0",
+        "mandateActiveAfter": true,
+        "events": [
+          {
+            "name": "Sponsored",
+            "args": {
+              "agent": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+              "principal": "0x3340026EFC338409cd0c8EDfa03095d76c1ae38e",
+              "nonce": "14",
+              "selector": "0xf4993018",
+              "reservedWei": "120000000000000",
+              "remainingWei": "0"
+            }
+          }
+        ],
+        "whoPaid": "PAYER",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0x307340fdb2088f0922827b91251df9d3f0bbcdbfa529ee3d345354ded815a4ae"
+      },
+      "pass": true
+    },
+    {
+      "id": "L6_A_BUDGET",
+      "claim": "The next call (nonce still inside the window) is declined as BUDGET: A pays its own gas, the vault is untouched.",
+      "expect": {
+        "preview": "BUDGET",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "label": "L6_A_BUDGET",
+      "agent": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+      "nonce": 15,
+      "gasLimit": "120000",
+      "maxFeePerGas": "1000000000",
+      "preview": {
+        "ok": false,
+        "reason": "BUDGET",
+        "reservedWei": "0",
+        "installsMandate": false
+      },
+      "outcome": "INCLUDED",
+      "hash": "0x5b303099055c65882fc7387a91003e9f8bf48da26f1fdcce5e803da85e312c3a",
+      "status": 0,
+      "block": 34733897,
+      "attribution": {
+        "hash": "0x5b303099055c65882fc7387a91003e9f8bf48da26f1fdcce5e803da85e312c3a",
+        "block": 34733897,
+        "status": 0,
+        "sender": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+        "payer": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+        "type": "0x53",
+        "nonce": 15,
+        "gasLimit": "120000",
+        "gasUsed": "50575",
+        "effectiveGasPriceWei": "1000000000",
+        "feeWei": "50575000000000",
+        "senderBalanceBefore": "19657476000000000",
+        "senderBalanceAfter": "19606901000000000",
+        "senderDeltaWei": "-50575000000000",
+        "vaultBefore": "44998406802000000000",
+        "vaultAfter": "44998406802000000000",
+        "vaultDeltaWei": "0",
+        "budgetBefore": "0",
+        "budgetAfter": "0",
+        "mandateActiveAfter": true,
+        "events": [],
+        "whoPaid": "SENDER",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0x5b303099055c65882fc7387a91003e9f8bf48da26f1fdcce5e803da85e312c3a"
+      },
+      "pass": true
+    },
+    {
+      "id": "L7_A_NONCE_WINDOW",
+      "claim": "The next nonce is past the signed window: declined as NONCE_WINDOW (sent only if L6 hit BUDGET and the cost is small).",
+      "expect": {
+        "preview": "NONCE_WINDOW",
+        "status": 0,
+        "whoPaid": "SENDER"
+      },
+      "label": "L7_A_NONCE_WINDOW",
+      "agent": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+      "nonce": 16,
+      "gasLimit": "120000",
+      "maxFeePerGas": "1000000000",
+      "preview": {
+        "ok": false,
+        "reason": "NONCE_WINDOW",
+        "reservedWei": "0",
+        "installsMandate": false
+      },
+      "outcome": "INCLUDED",
+      "hash": "0xeed5af6d3182ea7d68773def498bfd215e51528140f84a2019d10dad4a427273",
+      "status": 0,
+      "block": 34733913,
+      "attribution": {
+        "hash": "0xeed5af6d3182ea7d68773def498bfd215e51528140f84a2019d10dad4a427273",
+        "block": 34733913,
+        "status": 0,
+        "sender": "0xB40f7854FcE8324706E55A462823da8F8C367B75",
+        "payer": "0x63362474214Df4a924dA41196b71b7214727E8A6",
+        "type": "0x53",
+        "nonce": 16,
+        "gasLimit": "120000",
+        "gasUsed": "46172",
+        "effectiveGasPriceWei": "1000000000",
+        "feeWei": "46172000000000",
+        "senderBalanceBefore": "19606901000000000",
+        "senderBalanceAfter": "19560729000000000",
+        "senderDeltaWei": "-46172000000000",
+        "vaultBefore": "44998406802000000000",
+        "vaultAfter": "44998406802000000000",
+        "vaultDeltaWei": "0",
+        "budgetBefore": "0",
+        "budgetAfter": "0",
+        "mandateActiveAfter": true,
+        "events": [],
+        "whoPaid": "SENDER",
+        "explorer": "https://atlantic.pharosscan.xyz/tx/0xeed5af6d3182ea7d68773def498bfd215e51528140f84a2019d10dad4a427273"
+      },
+      "pass": true
+    },
+    {
+      "id": "L8_D_BORN_GASLESS",
+      "claim": "A brand-new key D with 0 PROS and nonce 0 installs its mandate in its first ever transaction: Leash pays, D balance is 0 before and after (skipped if the key is not provided or the RPC does not admit a 0-balance sender).",
+      "expect": {
+        "preview": "OK",
+        "status": 1,
+        "whoPaid": "PAYER"
+      },
+      "bornGasless": true,
+      "estimateGas": "312952",
+      "balanceBeforeWei": "0",
+      "balanceAfterWei": "0",
+      "mandateSeq": "1",
+      "label": "L8_D_BORN_GASLESS",
+      "agent": "0x4FA239ED81112a884FB23c50446b99D103b1D3AD",
+      "nonce": 0,
+      "gasLimit": "450000",
+      "maxFeePerGas": "1000000000",
+      "preview": {
+        "ok": true,
+        "reason": "OK",
+        "reservedWei": "450000000000000",
+        "installsMandate": true
+      },
+      "outcome": "REJECTED_BEFORE_INCLUSION",
+      "hash": "0x82a9a0801f52ac767aa1dc852a371b33e0354a5bccdec1b6830e31be922a131a",
+      "error": "errcode: 80004, errmsg: INVALID_ACCOUNT_ADDRESS",
+      "pass": false
+    }
+  ]
+}
