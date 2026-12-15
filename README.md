@@ -1,8 +1,25 @@
 # Leash: mandate-bound gas for AI agents on Pharos
 
-**Give an AI agent sponsored gas without giving it a blank cheque.** Leash is a Pharos `0x53` gas payer (`willPay`, selector `0x1e0cf379`). It pays only for calls inside a mandate a human signed. A guardian can stop the agent within one block.
+**Give an AI agent sponsored gas without giving it a blank cheque.** Leash is a Pharos `0x53` gas payer (`willPay`, selector `0x1e0cf379`). It pays only for calls inside a mandate a human signed. A guardian can stop the agent within one block (calls ordered before the veto in that block still pass).
 
-- **The agent key needs no PROS for its work.** It can only spend sponsored gas inside an EIP-712 **mandate** its human principal signed off-chain. The mandate sets:
+```mermaid
+flowchart LR
+  P["Principal"] -->|"signs a mandate off-chain (EIP-712)"| A["Agent"]
+  A -->|"first 0x53 carries the mandate in payerData"| W{"Leash willPay"}
+  W -->|"inside the mandate"| V["Vault pays the gas"]
+  W -->|"outside the mandate"| S["Declined: the agent pays"]
+  G["Guardian / principal / operator"] -->|"veto"| W
+```
+
+| | Common approach | Leash |
+| --- | --- | --- |
+| Authorisation | A per-call voucher signed by a backend for every transaction | One standing mandate, signed once, installed by the agent's first call |
+| Where the rules run | In the client or agent code, which a compromised agent skips | In the payer (`willPay`), which the agent cannot skip |
+| Expiry | Wall-clock time (not allowed in a deterministic `willPay`) | A window over the agent's own nonces |
+| Revocation | Revoke one key or voucher; pre-signed renewals stay valid | `veto` refunds the budget and kills pre-signed renewals (within `2^32` of the installed `seq`) |
+| Limits | A quota or gas budget only | Quota plus target, selector allowlist and an upper bound on one argument |
+
+- **The agent key needs no PROS for its sponsored work.** (The demo wallets hold about 0.02 PROS each, which pays for their own declined attempts.) It can only spend sponsored gas inside an EIP-712 **mandate** its human principal signed off-chain. The mandate sets:
   - one target contract and up to four function selectors;
   - an upper bound on one argument;
   - a per-call gas cap;
@@ -10,12 +27,12 @@
   - an expiry measured in the agent's own nonces.
 - **The rules live in the payer, not in the agent.** A prompt-injected or compromised agent process can sign whatever it likes. `willPay` declines anything outside the mandate, and the agent pays its own gas for the attempt.
 - **One-transaction onboarding.** The agent's first `0x53` carries the signed mandate in `payerData`. `willPay` verifies it, moves budget from the principal's allowance and evaluates the same call. Later calls send `payerData = 0x`.
-- **Kill switch.** `veto(agent)` from the guardian, the principal or the operator stops the agent at once and refunds its unspent budget. It also invalidates every mandate signed before the veto, including unused renewals the agent may be holding.
-- **Built for Pharos' parallel execution.** An approved call writes exactly one storage slot, keyed by the agent (proved with `vm.accesses`). `willPay` is deterministic: no block clock, no external calls.
+- **Kill switch.** `veto(agent)` from the guardian, the principal or the operator stops the agent from the next transaction after it and refunds its unspent budget. It also invalidates unused renewals the agent may be holding (any mandate with `seq` up to `2^32` above the installed one; see [known limits](docs/KNOWN_LIMITS.md)).
+- **Built for Pharos' parallel execution.** An approved call writes exactly one storage slot, keyed by the agent (proved in a unit test with `vm.accesses`). `willPay` is deterministic: no block clock, no external calls.
 
 Track 1 (custom `willPay` policy contract), Build Gasless on Pharos, Atlantic testnet (chain `688689`). License: Apache-2.0.
 
-> **Status:** testnet only. Leash [`0x63362474214Df4a924dA41196b71b7214727E8A6`](https://atlantic.pharosscan.xyz/address/0x63362474214Df4a924dA41196b71b7214727E8A6) and TreasuryOps [`0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b`](https://atlantic.pharosscan.xyz/address/0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b) are deployed on Atlantic with source verified. The Track 1 vault holds 45 PROS locked by the organisers in the SponsorRegistry ([lock tx](https://atlantic.pharosscan.xyz/tx/0x26c9c319e70be57fa0b12fedacab1175b95266659dff444f61e0c605e4b1a65b)), gas-price cap 1 gwei; Leash's own fee cap was lowered to match it (`setConfig`, [tx](https://atlantic.pharosscan.xyz/tx/0x3be2e0533000a5b85f95b70030a3319169040444b274c623905eb40a5bba2c3d)).
+> **Status:** testnet only. Leash [`0x63362474214Df4a924dA41196b71b7214727E8A6`](https://atlantic.pharosscan.xyz/address/0x63362474214Df4a924dA41196b71b7214727E8A6) and TreasuryOps [`0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b`](https://atlantic.pharosscan.xyz/address/0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b) are deployed on Atlantic with source verified. The Track 1 vault holds 45 PROS locked by the organisers in the SponsorRegistry ([lock tx](https://atlantic.pharosscan.xyz/tx/0x26c9c319e70be57fa0b12fedacab1175b95266659dff444f61e0c605e4b1a65b)), registry gas-price cap 1 gwei; Leash's own `maxFeePerGasCap` is also 1 gwei, lowered to match (`setConfig`, [tx](https://atlantic.pharosscan.xyz/tx/0x3be2e0533000a5b85f95b70030a3319169040444b274c623905eb40a5bba2c3d)); `maxGasPerTx` 600,000. An adversarial review found 8 low/info issues: they are in the [threat model](docs/THREAT_MODEL.md#review-findings-l-01-to-l-08) and [known limits](docs/KNOWN_LIMITS.md), and their contract fixes are in the [roadmap](docs/ROADMAP.md). The contract is not redeployed during the challenge.
 
 ## A real AI agent gets prompt-injected, and the payer holds (live)
 
@@ -53,7 +70,7 @@ The model's behaviour can differ between runs; the payer's cannot. That is the p
 
 ## Watch the payer stop an agent (live)
 
-Every row below is a real `0x53` transaction on Atlantic (blocks 34727612 to 34727755). Predictions were committed to [`evidence/predictions-*.json`](evidence/) before anything was sent; results are in [`evidence/boundaries.json`](evidence/boundaries.json). `npm run verify` re-checks all of them from the public RPC.
+Every row below is a real `0x53` transaction on Atlantic (blocks 34727612 to 34727755). For this run, predictions were written to disk in [`evidence/predictions-2026-12-15T20-05-51-065Z.json`](evidence/predictions-2026-12-15T20-05-51-065Z.json) before broadcasting (they were committed together with the results, so the commit history alone does not prove the order); results are in [`evidence/boundaries.json`](evidence/boundaries.json). `npm run verify` re-checks all of them from the public RPC.
 
 | The agent tried | Leash decided | On-chain result | Who paid gas |
 | --- | --- | --- | --- |
@@ -100,9 +117,9 @@ This is the polite agent: it asks first. The LLM run above is the impolite one: 
 | Only the principal can authorise an agent, and a mandate binds exactly one agent | `C_STEALS_A_MANDATE` in `evidence/boundaries.json` | `_checkInstall`; `test_declineStolenMandate`, `test_declineForgedMandate`, `test_declineHighS`, `test_declineReplayedOldMandate` |
 | A sender cannot describe someone else's context | `explain` from any caller | `ctx.sender != caller` check; `test_declineSpoofedSender` |
 | The budget can never be exceeded | Budget before and after in `npm run verify` | `testFuzz_neverExceedsBudget`, `test_budgetExhaustion` |
-| The guardian's veto is immediate and durable | `A_BEFORE_VETO`, `GUARDIAN_VETO` and `A_AFTER_VETO` in the evidence | `veto`; `test_vetoStopsAgentAndRefunds`, `test_vetoKillsPresignedRenewals`, `test_vetoWorksWithMaxAllowance` |
-| An approved call writes one slot, so it never serialises other agents | | `test_approvedCallWritesOnlyAgentSlot`, `test_declineWritesNothing`, `test_agentsAreIsolated` |
-| Install fits its gas budget (cold writes + ecrecover, about 213k gas) | Install tx receipts | `INSTALL_GAS_ALLOWANCE`; `test_installFitsInAllowedGas`, `test_installGasAllowance` |
+| The guardian's veto takes effect from the next transaction and kills pre-signed renewals | `A_BEFORE_VETO`, `GUARDIAN_VETO` and `A_AFTER_VETO` in the evidence | `veto`; `test_vetoStopsAgentAndRefunds`, `test_vetoKillsPresignedRenewals`, `test_vetoWorksWithMaxAllowance` |
+| An approved call writes one slot, so it never serialises other agents | Unit test only (`vm.accesses`); live per-agent slot isolation not separately demonstrated | `test_approvedCallWritesOnlyAgentSlot`, `test_declineWritesNothing`, `test_agentsAreIsolated` |
+| Install fits its gas budget (300k allowance above `gasCap`) | `willPay` alone uses 213,039 gas on the Foundry EVM (`test_installFitsInAllowedGas` log). On Atlantic the whole install transaction used 250,531 gas (`CTRL_B_INSTALL`, `gasUsed` in `evidence/boundaries.json`) under a 450,000 limit | `INSTALL_GAS_ALLOWANCE`; `test_installFitsInAllowedGas`, `test_installGasAllowance` |
 | Canonical `true`, ERC-165 probes the registry runs | | `test_returnsCanonicalTrue`, `test_supportsInterfaceProbes` |
 | JS signer and Solidity verifier agree byte for byte | `npm run test:js` against a local anvil | [`js/selftest.mjs`](js/selftest.mjs) |
 
@@ -142,7 +159,7 @@ payerData (later)   = 0x
 10. the gas cap;
 11. the budget, reserving `gasLimit × maxFeePerGas`.
 
-Every decline returns `false` with no writes. The read-only `explain`/`preview` returns the same decision with a reason code. Agents use it to refuse locally before burning a nonce.
+Every decline returns `false` with no writes, with one exception: install `payerData` of the right length that does not ABI-decode (for example an `argIndex` word above 255) makes `willPay` revert, which the protocol also treats as a decline (the sender pays). The read-only `explain`/`preview` returns the same decision with a reason code. Agents use it to refuse locally before burning a nonce.
 
 ## Quickstart
 
@@ -156,7 +173,10 @@ node js/cli.mjs act --agent A --call "rebalance(5)" --install .private/mandates/
 node js/cli.mjs agent --agent A --broadcast  # preflight-gated agent loop
 node js/cli.mjs veto --agent A --broadcast   # guardian kill switch
 node js/cli.mjs boundaries --broadcast       # full boundary suite; predictions are written before sending
-npm run verify                               # keyless re-check of evidence/boundaries.json
+node js/cli.mjs lifecycle --predict-only     # post-veto lifecycle suite: write predictions, commit them,
+node js/cli.mjs lifecycle --broadcast --predictions evidence/predictions-lifecycle-<runId>.json
+npm run verify                               # keyless re-check of evidence/boundaries.json (+ lifecycle.json)
+node js/watch.mjs --once                     # guardian watchdog over recent blocks (dry run unless --broadcast)
 ```
 
 ## Repository
@@ -166,17 +186,18 @@ npm run verify                               # keyless re-check of evidence/boun
 | [`src/LeashSponsor.sol`](src/LeashSponsor.sol) | The payer: mandates, `willPay`, `explain`, veto, vault management |
 | [`src/demo/TreasuryOps.sol`](src/demo/TreasuryOps.sol) | Demo target: `rebalance(uint256)` is in the mandate, `sweepAll()` is not |
 | [`test/LeashSponsor.t.sol`](test/LeashSponsor.t.sol) | Foundry tests, fuzz tests and storage-write checks |
-| [`js/cli.mjs`](js/cli.mjs), [`js/lib.mjs`](js/lib.mjs) | CLI: mandates, previews, `0x53` sending, agent loop, boundary suite, keyless verify |
+| [`js/cli.mjs`](js/cli.mjs), [`js/lib.mjs`](js/lib.mjs) | CLI: mandates, previews, `0x53` sending, agent loop, boundary and lifecycle suites, keyless verify |
+| [`js/watch.mjs`](js/watch.mjs), [`js/watch-policy.json`](js/watch-policy.json) | Guardian watchdog: per-agent revert, spend and call-rate rules over Leash events from `0x53` transactions; vetoes only with `--broadcast` |
 | [`js/tx53.mjs`](js/tx53.mjs) | `0x53` encoder copied unmodified from the official starter kit (Apache-2.0) |
-| [`docs/`](docs/) | Try-it page, [threat model](docs/THREAT_MODEL.md), [known limits](docs/KNOWN_LIMITS.md) |
+| [`docs/`](docs/) | Try-it page, [threat model](docs/THREAT_MODEL.md), [known limits](docs/KNOWN_LIMITS.md), [roadmap](docs/ROADMAP.md) (v2 contract changes) |
 | [`evidence/`](evidence/) | Predictions, mandates (public data) and boundary results |
 
 ## Hackathon contribution and AI assistance
 
 - **Written for this challenge.** Everything here was written during the challenge window (from 2026-12-14). The only reused code is `js/tx53.mjs` from the official starter kit (Apache-2.0, unmodified) and `forge-std`.
-- **AI assistance.** The code and documentation were written with an AI coding assistant (Claude). An independent AI review pass found three issues, all fixed with regression tests:
-  - veto did not kill pre-signed renewals;
-  - the install gas did not fit the mandate gas cap;
-  - a refund overflowed with an unlimited allowance.
+- **AI assistance.** The code and documentation were written with an AI coding assistant (Claude). Two independent AI review rounds were run:
+  - an earlier review found three issues, all fixed in the contract with regression tests: veto did not kill pre-signed renewals; the install gas did not fit the mandate gas cap; a refund overflowed with an unlimited allowance;
+  - a later adversarial review found eight low/info issues (L-01 to L-08). They are documented in the [threat model](docs/THREAT_MODEL.md#review-findings-l-01-to-l-08) and [known limits](docs/KNOWN_LIMITS.md) with off-chain mitigations; the contract fixes are deferred to the [roadmap](docs/ROADMAP.md).
+- **The live demo agent uses Claude** (`claude-haiku-5-5`) through the Anthropic API. The API key stays on the operator machine and is not in this repository.
 
-  **No human security audit has been done.**
+**No human security audit has been done.**

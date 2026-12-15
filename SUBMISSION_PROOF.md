@@ -3,7 +3,8 @@
 - **Network:** Pharos Atlantic testnet, chain ID `688689`.
 - **Policy contract:** LeashSponsor [`0x63362474214Df4a924dA41196b71b7214727E8A6`](https://atlantic.pharosscan.xyz/address/0x63362474214Df4a924dA41196b71b7214727E8A6), source verified on pharosscan. Deploy tx [`0x6958d1c0…`](https://atlantic.pharosscan.xyz/tx/0x6958d1c01844f31ffddbe9623cc5d5f7f589cec0bf8f00d5a5c2333cb6da2ce6), block 34694159.
 - **Demo target:** TreasuryOps [`0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b`](https://atlantic.pharosscan.xyz/address/0x855C3eAe44eA33d643d85E8aFeb629eAffD8344b), source verified.
-- **Vault:** 45 PROS locked in the SponsorRegistry by the organisers ([lock tx](https://atlantic.pharosscan.xyz/tx/0x26c9c319e70be57fa0b12fedacab1175b95266659dff444f61e0c605e4b1a65b), block 34725663). Registry gas-price cap 1 gwei.
+- **Vault:** 45 PROS locked in the SponsorRegistry by the organisers ([lock tx](https://atlantic.pharosscan.xyz/tx/0x26c9c319e70be57fa0b12fedacab1175b95266659dff444f61e0c605e4b1a65b), block 34725663). Registry gas-price cap 1 gwei. Leash `maxFeePerGasCap` 1 gwei (lowered to match by `setConfig`, [tx](https://atlantic.pharosscan.xyz/tx/0x3be2e0533000a5b85f95b70030a3319169040444b274c623905eb40a5bba2c3d)), `maxGasPerTx` 600,000.
+- **Known issues:** eight low/info review findings (L-01 to L-08) are documented in [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md#review-findings-l-01-to-l-08) and [`docs/KNOWN_LIMITS.md`](docs/KNOWN_LIMITS.md); contract fixes are deferred to [`docs/ROADMAP.md`](docs/ROADMAP.md). The deployed contract is not redeployed during the challenge.
 - **Wallets:** organiser-issued A `0xB40f7854FcE8324706E55A462823da8F8C367B75`, B `0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea`, C `0x5A58a12e02b73262a075D0F4bFD282E2510cefdd`.
 - **Secrets:** no private keys, seed phrases or credentials are in this repository. Keys live in a gitignored `.private/` folder. The starter kit's `./lab proof-pack` secret scan passed, and the full git history was scanned for every key used.
 - **Fee attribution method:** per transaction, `receipt.gasUsed × effectiveGasPrice`, the sender's balance before and after (at the blocks either side), the payer's vault delta, the agent's Leash budget before and after, and the decoded Leash events. `npm run verify` recomputes all of it from the public RPC with no keys.
@@ -27,7 +28,7 @@ Kit verdicts: `allPassed: true` for both exercises. Raw kit output: [`evidence/c
 
 ## 3. Leash's own boundaries (our policy as payer)
 
-Predictions were written to [`evidence/predictions-2026-12-15T20-05-51-065Z.json`](evidence/predictions-2026-12-15T20-05-51-065Z.json) before broadcasting. Results: [`evidence/boundaries.json`](evidence/boundaries.json). `npm run verify`: **11 verified, 0 mismatched.**
+Predictions were written to [`evidence/predictions-2026-12-15T20-05-51-065Z.json`](evidence/predictions-2026-12-15T20-05-51-065Z.json) before broadcasting (predictions and results are in the same commit). Results: [`evidence/boundaries.json`](evidence/boundaries.json). `npm run verify`: **11 verified, 0 mismatched.**
 
 | Case | Call | Leash decision | Transaction | Status | Fee paid by |
 | --- | --- | --- | --- | --- | --- |

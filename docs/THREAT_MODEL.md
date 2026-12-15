@@ -164,9 +164,11 @@ Each entry: the attack, what stops it, the test that proves it, and what risk re
 - **Attack:** the principal gave the agent renewal mandates in advance (`seq` 2, 3, ...). After a veto the agent
   installs one to re-arm itself.
 - **Stopped by:** `veto` raises the agent's `seq` floor by `VETO_SEQ_JUMP = 2^32` (lines 104, 225), so every
-  mandate signed before the veto is `STALE_SEQ`. Only a mandate signed after reading the new `seq` works.
+  mandate signed before the veto with `seq` at most `2^32` above the installed one is `STALE_SEQ`. A renewal
+  signed with a larger gap survives the veto (L-08). Only a mandate signed after reading the new `seq`, or one
+  with such a gap, works.
 - **Proved by:** `test_vetoKillsPresignedRenewals`, `test_vetoStopsAgentAndRefunds`.
-- **Residual:** the floor saturates at `type(uint64).max` (line 225). A principal who signs a `seq` within
+- **Residual:** renewals with a `seq` gap above `2^32` survive (L-08). The floor saturates at `type(uint64).max` (line 225). A principal who signs a `seq` within
   `2^32` of the maximum makes the agent unrecoverable after a veto; use a new agent key in that case. Repeated
   vetoes only raise the floor (`test_vetoAuthorization`).
 
@@ -181,7 +183,9 @@ Each entry: the attack, what stops it, the test that proves it, and what risk re
 - **Proved by:** `test_vetoAuthorization` (principal and operator can veto; the agent cannot);
   `test_vetoKillsPresignedRenewals` (a renewal with a zero guardian is dead after a veto).
 - **Residual:** principals should keep the same guardian in every renewal they pre-sign, or not pre-sign.
-  Guardian replacement by a new mandate is by design.
+  Guardian replacement by a new mandate is by design. Because `willPay` can be called directly with a chosen
+  `ctx.nonce`, a pre-signed renewal can be installed at any time, not only once its `nonceFrom` is reached
+  (L-04). Guardian pinning is in the [roadmap](ROADMAP.md).
 
 ### T13. Agent spends right up to the veto
 
@@ -248,7 +252,9 @@ Each entry: the attack, what stops it, the test that proves it, and what risk re
 - **Proved by:** `test_declineSpoofedSender`, `test_declineNoMandate`, `test_agentsAreIsolated`.
 - **Residual:** an agent can call `willPay` directly with its own valid context and reduce its own
   `remainingWei` without the vault paying anything. This only wastes that agent's reservation (the principal
-  gets back less on veto); it moves no PROS and costs the caller its own gas.
+  gets back less on veto); it moves no PROS and costs the caller its own gas. The same direct call can carry
+  an install with a fabricated `ctx.nonce`, and it emits `Sponsored`/`MandateInstalled` events with no
+  sponsored transaction behind them (L-04).
 
 ### T20. Draining by declined transactions
 
@@ -283,7 +289,10 @@ Each entry: the attack, what stops it, the test that proves it, and what risk re
 - **Stopped by:** the install may use `gasCap + INSTALL_GAS_ALLOWANCE` (300,000) (lines 102, 348); later calls
   are held to `gasCap`.
 - **Proved by:** `test_installGasAllowance`, `test_installFitsInAllowedGas`.
-- **Residual:** the allowance is measured on the Foundry EVM, not on Atlantic.
+- **Residual:** `willPay` alone uses 213,039 gas on the Foundry EVM. On Atlantic, the two live install
+  transactions (`CTRL_B_INSTALL`, `A_INSTALL` in `evidence/boundaries.json`) used 250,531 and 250,523 gas for
+  the whole transaction under a 450,000 limit (`gasCap` 150,000 + 300,000), so the allowance held on Atlantic
+  with margin. A different target or a later network version can change this.
 
 ### T24. Operator misbehaves or loses its key
 
@@ -299,7 +308,9 @@ Each entry: the attack, what stops it, the test that proves it, and what risk re
 - **Stopped by:** spend is bounded by that principal's allowance (T16), which the operator can set to zero.
   Agents already installed keep their budget until vetoed by the guardian, principal or operator.
 - **Proved by:** `test_noAllowance`, `test_vetoAuthorization`.
-- **Residual:** up to the principal's allowance plus its agents' remaining budgets.
+- **Residual:** up to the principal's allowance plus its agents' remaining budgets. Setting the allowance to
+  zero is not enough on its own: the attacker can veto its own agents, which credits their budgets back to the
+  zeroed allowance, and then sign new mandates (L-03). Use the runbook in L-03.
 
 ### T26. Admission/execution mismatch
 
@@ -309,3 +320,28 @@ Each entry: the attack, what stops it, the test that proves it, and what risk re
   re-check `explain` after each receipt.
 - **Proved by:** not provable in Foundry; it is a protocol property.
 - **Residual:** an occasional decline paid by the agent when it pipelines transactions near the end of its budget.
+
+## Review findings (L-01 to L-08)
+
+A later adversarial AI review of the deployed contract found the issues below. None lets an agent get calls
+paid outside what a principal signed, or lets anyone move PROS out of the vault. The deployed contract is not
+redeployed during the challenge, so each has an off-chain mitigation now and a contract fix in the
+[roadmap](ROADMAP.md). The same list, phrased as limits, is in [KNOWN_LIMITS.md](KNOWN_LIMITS.md#review-findings).
+
+| ID | Severity | Finding | Mitigation now | Contract fix (roadmap) |
+| --- | --- | --- | --- | --- |
+| L-01 | Low | A signed mandate for an agent that never installed one cannot be revoked: `veto` reverts `NotActive` while `seq == 0` (line 218) | Do not hand out mandates before they are needed; use short nonce windows; the operator can pause, or set the principal's allowance to 0 so the install fails with `NO_ALLOWANCE` | Veto at `seq == 0`, or a principal revoke registry checked at install |
+| L-02 | Low | One `argIndex`/`argMax` bound is shared by all selectors (lines 341-347). On a selector with fewer arguments, the agent can pad calldata with an in-bound word and the bound means nothing for that selector | The CLI refuses to sign a multi-selector mandate with an argument bound unless forced; principals should bound only single-selector mandates | Per-selector bounds and an exact calldata length check |
+| L-03 | Low | The operator cannot cut off a compromised principal in one step: veto refunds credit the principal's allowance even after it was set to 0 (line 226), so an attacker holding the principal key can veto its own agents and sign new mandates with the refund | Runbook: `setConfig(paused = true)`; veto every agent of the principal (from `MandateInstalled` events); `setPrincipalAllowance(P, 0)`; unpause | A frozen-principal flag that blocks installs and redirects refunds |
+| L-04 | Low | `willPay` can be called directly as a normal transaction with a fabricated context (only `ctx.sender` is checked). So `nonceFrom` is not a not-before guard for installs: a pre-signed future renewal can be installed at once. Such calls also emit `Sponsored` and `MandateInstalled` with no sponsored transaction behind them | Treat every pre-signed renewal as live from the moment it is signed. Tooling counts sponsorship only from events in type-`0x53` transactions whose payer is Leash | Guardian pinning on renewals; see the roadmap for why a not-before guard needs care |
+| L-05 | Info | The priority fee is not capped. If the registry cap is above the base fee, an agent can set a tip that the vault pays to the block producer, inside its budget | Today the registry cap (1 gwei) equals the base fee, so the tip is forced to 0 | `maxPriorityFeePerGasCap` checked against `ctx.effectivePriorityFeePerGas` |
+| L-06 | Low | Liveness cliff: the registry cap equals the base fee (1 gwei), so any base-fee rise stops admission for every agent until the operator raises the cap | Raise the cap with `setVaultMaxGasPrice` and Leash's `maxFeePerGasCap` together. The water level is about 20 PROS per gwei of cap, so the 45 PROS vault covers a cap up to about 2.2 gwei | Operational; no contract change planned |
+| L-07 | Info | The judge page accepts `?rpc=`, `?leash=` and `?ops=` overrides, so a crafted link can show attacker-chosen data on the project's Pages origin, with only a small "connection overrides" notice | Open the page without query parameters, or use the reset button; a clearer banner is planned | Not a contract issue |
+| L-08 | Info | `veto` invalidates only mandates with `seq` at most `2^32` above the installed one (line 225). A renewal signed with a larger gap survives a veto | The CLI refuses to sign with a large `seq` gap | Covered by the principal revoke registry (L-01 fix) |
+
+Notes:
+
+- L-01 and L-08 only matter if a principal signs mandates in advance or with unusual `seq` values. The CLI signs
+  `seq = installed + 1` by default.
+- L-04 does not let anyone spend another agent's budget (T6, T19 still hold). It weakens assumptions about
+  *when* a signed renewal becomes usable and about what an event proves.

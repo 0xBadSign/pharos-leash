@@ -1,0 +1,17 @@
+{
+  "_comment": "Guardian watchdog thresholds for js/watch.mjs. Wei values are decimal strings. A rule trips when a value is >= its threshold; set a threshold to null to disable that rule. Counters restart when a new mandate is installed for the agent.",
+  "maxConsecutiveReverts": 2,
+  "windowBlocks": 1000,
+  "maxSpendWeiPerWindow": "1000000000000000",
+  "maxReservedWeiPerWindow": "3000000000000000",
+  "maxCallsPerWindow": 20,
+  "chunkBlocks": 1000,
+  "defaultLookbackBlocks": 2000,
+  "followIntervalSeconds": 10,
+  "agents": {},
+  "labels": {
+    "0xB40f7854FcE8324706E55A462823da8F8C367B75": "A",
+    "0x6Cd1733916B7DE12e5fe27Fc448E61ebA1c8eEea": "B",
+    "0x5A58a12e02b73262a075D0F4bFD282E2510cefdd": "C"
+  }
+}

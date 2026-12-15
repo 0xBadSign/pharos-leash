@@ -126,8 +126,16 @@ const MANDATE_FIELDS = EIP712_TYPES.Mandate.map((f) => f.name);
 
 /** Signs a mandate and returns `payerData = abi.encode(mandate) ‖ r ‖ s ‖ v` (449 bytes). */
 export async function signMandate(principalWallet, leash, mandate) {
-  const m = { ...mandate, principal: principalWallet.address };
-  const sig = ethers.Signature.from(await principalWallet.signTypedData(domain(leash), EIP712_TYPES, m));
+  return signMandateAs(principalWallet, leash, { ...mandate, principal: principalWallet.address });
+}
+
+/**
+ * Signs `mandate` exactly as given (its `principal` field is kept) with any key. A mandate whose
+ * `principal` is not the signer is a forgery: Leash declines it as BAD_SIGNATURE. Used by tests.
+ */
+export async function signMandateAs(signerWallet, leash, mandate) {
+  const m = { ...mandate };
+  const sig = ethers.Signature.from(await signerWallet.signTypedData(domain(leash), EIP712_TYPES, m));
   const encoded = ethers.AbiCoder.defaultAbiCoder().encode([MANDATE], [MANDATE_FIELDS.map((k) => m[k])]);
   const payerData = ethers.concat([encoded, sig.r, sig.s, new Uint8Array([sig.v])]);
   return { mandate: m, payerData: ethers.hexlify(payerData), digest: ethers.TypedDataEncoder.hash(domain(leash), EIP712_TYPES, m) };
@@ -145,11 +153,29 @@ export async function previewLeash(p, leash, ctxArgs) {
   return { ok, reason: REASONS[Number(reason)] ?? `UNKNOWN_${reason}`, reservedWei, installsMandate };
 }
 
+/**
+ * Picks maxFeePerGas for a sponsored call. Never returns a fee above the payer's registry gas-price
+ * cap (when one is set) or below the current base fee: such a 0x53 cannot be admitted, so this throws
+ * instead of letting the caller sign and send it.
+ */
 export async function feeParams(p, payer) {
   const reg = new ethers.Contract(REGISTRY, registryIface, p);
   const [cap, block] = await Promise.all([reg.maxGasPriceOf(payer), p.getBlock('latest')]);
   const base = block?.baseFeePerGas ?? 1_000_000_000n;
-  const fee = process.env.LEASH_MAX_FEE_WEI ? BigInt(process.env.LEASH_MAX_FEE_WEI) : (cap > 0n && cap < base * 2n ? cap : base);
+  if (cap > 0n && cap < base) {
+    throw new Error(
+      `payer ${payer} registry gas-price cap (${cap} wei) is below the current base fee (${base} wei): ` +
+        'no 0x53 it sponsors can be admitted right now; raise the vault cap or wait for the base fee to fall',
+    );
+  }
+  let fee;
+  if (process.env.LEASH_MAX_FEE_WEI) {
+    fee = BigInt(process.env.LEASH_MAX_FEE_WEI);
+    if (cap > 0n && fee > cap) throw new Error(`LEASH_MAX_FEE_WEI (${fee} wei) is above the payer's registry cap (${cap} wei)`);
+    if (fee < base) throw new Error(`LEASH_MAX_FEE_WEI (${fee} wei) is below the current base fee (${base} wei)`);
+  } else {
+    fee = cap > 0n && cap < base * 2n ? cap : base;
+  }
   return { maxFeePerGas: fee, maxPriorityFeePerGas: 0n, baseFee: base, payerCap: cap };
 }
 
